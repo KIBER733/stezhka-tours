@@ -19,7 +19,7 @@ const about = getContent('about', Astro.url);
   <figure class="about__quote">
     <Image class="about__avatar" src={asset(about.quote.avatar.src)} alt={about.quote.avatar.alt} />
     <div class="about__quote-text">
-      <blockquote data-anim="text">{about.quote.text}</blockquote>
+      <blockquote data-anim="text" data-split="words">{about.quote.text}</blockquote>
       <figcaption>{about.quote.author}</figcaption>
     </div>
   </figure>
@@ -136,6 +136,11 @@ const about = getContent('about', Astro.url);
     text-align: justify;
     /* висяча лапка « */
     text-indent: -0.45em;
+  }
+
+  /* Анімація розбиває цитату на слова — відступ лапки не має діяти на кожне з них */
+  .about__quote-text blockquote :global(div) {
+    text-indent: 0;
   }
 
   .about__photos {

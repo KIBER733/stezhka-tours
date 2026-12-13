@@ -53,7 +53,8 @@ function title(el: HTMLElement) {
 }
 
 function text(el: HTMLElement) {
-  const long = (el.textContent?.length ?? 0) > MAX_CHARS;
+  // data-split="words" — по словах незалежно від довжини, як в абзацах
+  const long = el.dataset.split === 'words' || (el.textContent?.length ?? 0) > MAX_CHARS;
   const split = long ? SplitText.create(el, { type: 'words' }) : splitChars([el]);
   const units = long ? split.words : split.chars;
   gsap.from(units, {
