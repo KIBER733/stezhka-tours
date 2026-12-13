@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StructuredData from '../components/StructuredData.astro';
+import Navbar from '../components/navbar.astro';
+import Hero from '../components/hero.astro';
+import Figures from '../components/figures.astro';
+import Journeys from '../components/journeys.astro';
+import HowItWorks from '../components/how-it-works.astro';
+import TextureBg from '../components/ui/TextureBg.astro';
+import About from '../components/about.astro';
+import Gallery from '../components/gallery.astro';
+import Faq from '../components/faq.astro';
+import Contacts from '../components/contacts.astro';
+import Footer from '../components/footer.astro';
+---
+
+<Layout>
+  <StructuredData slot="head" />
+  <Navbar />
+  <main>
+    <Hero />
+    <Figures />
+    <TextureBg>
+      <Journeys />
+      <HowItWorks />
+    </TextureBg>
+    <About />
+    <Gallery />
+    <TextureBg>
+      <Faq />
+    </TextureBg>
+    <Contacts />
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,18 @@
+{
+  "logo": { "first": "s", "rest": "tezhka", "href": "/" },
+  "menu": [
+    { "label": "Journeys", "href": "/#journeys" },
+    { "label": "How it works", "href": "/#how-it-works" },
+    { "label": "About", "href": "/#about" },
+    { "label": "Gallery", "href": "/#gallery" },
+    { "label": "FAQ", "href": "/#faq" },
+    { "label": "Contact", "href": "/#contact" }
+  ],
+  "locales": [
+    { "label": "UA", "code": "ua" },
+    { "label": "EN", "code": "en" }
+  ],
+  "localeDivider": "navbar/line.svg",
+  "menuButton": { "open": "Open menu", "close": "Close menu", "icon": "navbar/icon-menu.svg", "iconClose": "navbar/icon-close.svg" },
+  "phone": { "label": "(097) 070-67-27", "href": "tel:+380970706727" }
+}

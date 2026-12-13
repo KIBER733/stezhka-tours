@@ -1,0 +1,142 @@
+---
+import PhotoCard from './ui/PhotoCard.astro';
+import { getContent } from '../utils/i18n';
+
+const gallery = getContent('gallery', Astro.url);
+
+// Паралакс: перші п'ять фото великі, решта малі — «ближчі» й рухаються швидше
+const BIG = 5;
+---
+
+<section class="gallery" id="gallery" data-orbit>
+  <h2 class="gallery__title" data-anim="title" data-drift="pin">
+    {gallery.title.map((line) => <span>{line}</span>)}
+  </h2>
+
+  <ul class="gallery__photos">
+    {gallery.photos.map((photo, i) => (
+      <li class="gallery__photo" data-orbit-item data-drift={i < BIG ? 0.06 : 0.16}>
+        <PhotoCard src={photo.src} alt={photo.alt} caption={photo.caption} />
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  /* Mobile: колаж з макета 390 px — координати в пікселях макета, масштабуються через --gallery-unit */
+  .gallery {
+    position: relative;
+    width: min(100%, var(--gallery-max-width));
+    height: calc(2470 * var(--gallery-unit));
+    margin: var(--section-gap) auto 0;
+  }
+
+  /* Заголовок стоїть по центру екрана (два рядки), а фото проїжджають повз нього догори */
+  .gallery__title {
+    position: sticky;
+    top: calc(50svh - var(--h2-size) * var(--h2-line));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--h2-font);
+    font-weight: var(--h2-weight);
+    font-size: var(--h2-size);
+    line-height: var(--h2-line);
+    letter-spacing: var(--h2-tracking);
+    font-feature-settings: 'calt' 0;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-dark);
+  }
+
+  .gallery__photos {
+    list-style: none;
+  }
+
+  .gallery__photo {
+    position: absolute;
+    left: calc(var(--mx) * var(--gallery-unit));
+    top: calc(var(--my) * var(--gallery-unit));
+    width: calc(var(--mw, 165) * var(--gallery-unit));
+  }
+
+  .gallery__photo:nth-child(1)  { --mx: 113; --my: 1722; --mw: 258; }
+  .gallery__photo:nth-child(2)  { --mx: 20;  --my: 2224; --mw: 258; }
+  .gallery__photo:nth-child(3)  { --mx: 112; --my: 216;  --mw: 258; }
+  .gallery__photo:nth-child(4)  { --mx: 20;  --my: 718;  --mw: 258; }
+  .gallery__photo:nth-child(5)  { --mx: 113; --my: 1220; --mw: 258; }
+  .gallery__photo:nth-child(6)  { --mx: 113; --my: 2008; }
+  .gallery__photo:nth-child(7)  { --mx: 20;  --my: 1506; }
+  .gallery__photo:nth-child(8)  { --mx: 20;  --my: 0; }
+  .gallery__photo:nth-child(9)  { --mx: 112; --my: 502; }
+  .gallery__photo:nth-child(10) { --mx: 205; --my: 1004; }
+
+  @media (min-width: 1280px) {
+    /* Фото розкидані навколо заголовка: центр по X — частка ширини 1920, Y — від верху секції */
+    .gallery {
+      position: relative;
+      width: auto;
+      height: 1345px;
+      margin-top: var(--section-gap);
+    }
+
+    .gallery__title {
+      position: absolute;
+      top: 525px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: var(--h2-font);
+      font-weight: var(--h2-weight);
+      font-size: var(--h2-size);
+      line-height: var(--h2-line);
+      letter-spacing: var(--h2-tracking);
+      font-feature-settings: 'calt' 0;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--color-dark);
+    }
+
+    .gallery__photos {
+      list-style: none;
+    }
+
+    .gallery__photo {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w, var(--photo-card-width-xs));
+      transform: translateX(-50%);
+    }
+
+    .gallery__photo:nth-child(1)  { --x: 11.48%; --y: 525px;  --w: var(--photo-card-width); }
+    .gallery__photo:nth-child(2)  { --x: 35.16%; --y: 47px;   --w: var(--photo-card-width); }
+    .gallery__photo:nth-child(3)  { --x: 76.61%; --y: 79px;   --w: var(--photo-card-width); }
+    .gallery__photo:nth-child(4)  { --x: 82.55%; --y: 754px;  --w: var(--photo-card-width); }
+    .gallery__photo:nth-child(5)  { --x: 41.09%; --y: 1050px; --w: var(--photo-card-width); }
+    .gallery__photo:nth-child(6)  { --x: 14.48%; --y: 205px; }
+    .gallery__photo:nth-child(7)  { --x: 20.42%; --y: 956px; }
+    .gallery__photo:nth-child(8)  { --x: 55.94%; --y: 0px; }
+    .gallery__photo:nth-child(9)  { --x: 91.51%; --y: 435px; }
+    .gallery__photo:nth-child(10) { --x: 60.83%; --y: 988px; }
+
+    /* Орбіта (scripts/gallery-orbit.ts): усі фото — від центру заголовка, далі їх рухає GSAP */
+    .gallery.is-orbiting {
+      isolation: isolate;
+      overflow-x: clip;
+    }
+
+    .is-orbiting .gallery__title {
+      z-index: 50;
+    }
+
+    .is-orbiting .gallery__photo {
+      left: 50%;
+      top: calc(525px + var(--h2-size));
+      transform: none;
+      will-change: transform;
+    }
+  }
+</style>

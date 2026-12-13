@@ -1,0 +1,252 @@
+---
+import { Image } from 'astro:assets';
+import { asset } from '../utils/asset';
+import { getContent, getLocale, pathFor } from '../utils/i18n';
+
+const navbar = getContent('navbar', Astro.url);
+const current = getLocale(Astro.url);
+---
+
+<header class="navbar" data-navbar>
+  <a class="navbar__logo" href={navbar.logo.href}>
+    <span class="navbar__logo-first">{navbar.logo.first}</span>{navbar.logo.rest}
+  </a>
+
+  <nav class="navbar__menu" id="navbar-menu">
+    {navbar.menu.map((item) => <a class="link navbar__menu-link" href={item.href}>{item.label}</a>)}
+    <a class="link link--on navbar__menu-phone" href={navbar.phone.href}>{navbar.phone.label}</a>
+  </nav>
+
+  <div class="navbar__actions">
+    <div class="navbar__locale">
+      {navbar.locales.map((locale, i) => (
+        <>
+          {i > 0 && <Image class="navbar__locale-divider" src={asset(navbar.localeDivider)} alt="" />}
+          <a class:list={['navbar__locale-item', locale.code === current ? 'is-active' : 'link']} href={pathFor(locale.code, Astro.url)}>
+            {locale.code === current ? `»${locale.label}«` : locale.label}
+          </a>
+        </>
+      ))}
+    </div>
+    <a class="link navbar__phone" href={navbar.phone.href}>{navbar.phone.label}</a>
+    <button
+      class="navbar__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="navbar-menu"
+      aria-label={navbar.menuButton.open}
+      data-label-open={navbar.menuButton.open}
+      data-label-close={navbar.menuButton.close}
+    >
+      <Image class="navbar__toggle-icon navbar__toggle-icon--open" src={asset(navbar.menuButton.icon)} alt="" />
+      <Image class="navbar__toggle-icon navbar__toggle-icon--close" src={asset(navbar.menuButton.iconClose)} alt="" />
+    </button>
+  </div>
+</header>
+
+<script>
+  // Mobile/tablet: бургер відкриває меню на весь екран; клік по пункту або Esc його закриває
+  document.querySelectorAll<HTMLElement>('[data-navbar]').forEach((navbar) => {
+    const toggle = navbar.querySelector<HTMLButtonElement>('.navbar__toggle');
+    const menu = navbar.querySelector('.navbar__menu');
+    if (!toggle || !menu) return;
+    const setOpen = (open: boolean) => {
+      navbar.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
+      // Поки меню відкрите, сторінка під ним не скролиться
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+    };
+    toggle.addEventListener('click', () => setOpen(!navbar.classList.contains('is-open')));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navbar.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    // Перехід на desktop закриває меню
+    matchMedia('(min-width: 1280px)').addEventListener('change', (e) => e.matches && setOpen(false));
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+  });
+</script>
+
+<style>
+  /* Mobile (Variant2 з UI-kit): логотип, мова, бургер */
+  /* Навбар завжди вгорі екрана */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--navbar-height);
+    padding-inline: var(--page-padding);
+    background: var(--flakes) var(--color-light);
+    color: var(--color-brand);
+    font-family: var(--nav-font);
+    font-weight: var(--nav-weight);
+    font-size: var(--nav-size);
+    line-height: var(--nav-line);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .navbar__logo {
+    font-family: var(--logo-font);
+    font-weight: 400;
+    font-size: var(--logo-size);
+    line-height: 1;
+  }
+
+  .navbar__logo-first {
+    font-size: var(--logo-size-first);
+  }
+
+  .navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .navbar__locale {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .navbar__locale-item.is-active {
+    color: var(--color-dark);
+  }
+
+  .navbar__phone {
+    display: none;
+  }
+
+  .navbar__toggle {
+    display: flex;
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .navbar__toggle-icon {
+    width: 100%;
+    height: 100%;
+  }
+
+  .navbar__toggle-icon--close,
+  .navbar.is-open .navbar__toggle-icon--open {
+    display: none;
+  }
+
+  .navbar.is-open .navbar__toggle-icon--close {
+    display: block;
+  }
+
+  /* Mobile - Menu: на весь екран під навбаром, пункти по центру, телефон унизу */
+  .navbar__menu {
+    display: none;
+  }
+
+  .navbar.is-open .navbar__menu {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-m);
+    padding: var(--navbar-height) var(--page-padding) var(--space-m);
+    background: var(--flakes) var(--color-light);
+  }
+
+  .navbar__menu-link {
+    font-size: var(--menu-size);
+  }
+
+  .navbar__menu-phone {
+    position: absolute;
+    bottom: var(--space-m);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  @media (min-width: 1280px) {
+    .navbar__toggle {
+      display: none;
+    }
+
+    .navbar__phone {
+      display: inline;
+    }
+
+    .navbar .navbar__menu {
+      position: static;
+      z-index: auto;
+      flex-direction: row;
+      padding: 0;
+      background: none;
+    }
+
+    .navbar__menu-link {
+      font-size: inherit;
+    }
+
+    .navbar__menu-phone {
+      display: none;
+    }
+
+    .navbar {
+      display: grid;
+      /* Меню рівно по центру: бічні колонки однакові */
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: var(--space-s);
+      height: var(--navbar-height);
+      padding-inline: var(--page-padding);
+      background: var(--flakes) var(--color-light);
+      color: var(--color-brand);
+      font-family: var(--nav-font);
+      font-weight: var(--nav-weight);
+      font-size: var(--nav-size);
+      line-height: var(--nav-line);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .navbar__logo {
+      font-family: var(--logo-font);
+      font-weight: 400;
+      font-size: var(--logo-size);
+      line-height: 1;
+    }
+
+    .navbar__logo-first {
+      font-size: var(--logo-size-first);
+    }
+
+    .navbar__menu,
+    .navbar__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--navbar-gap);
+    }
+
+    .navbar__actions {
+      justify-self: end;
+    }
+
+    .navbar__locale {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .navbar__locale-item.is-active {
+      color: var(--color-dark);
+    }
+  }
+</style>

@@ -1,0 +1,246 @@
+---
+// Form з UI-kit: стани Default і Success. Поля — Input / Dropdown з UI-kit.
+// Бекенду поки немає: після валідації форма просто показує стан Success.
+import { Image } from 'astro:assets';
+import Dropdown from './Dropdown.astro';
+import { asset } from '../../utils/asset';
+import { getContent } from '../../utils/i18n';
+
+const contacts = getContent('contacts', Astro.url);
+const journeys = getContent('journeys', Astro.url);
+
+const { form } = contacts;
+const divider = asset('ui/divider-long.svg');
+const dividerSuccess = asset('ui/divider-success.svg');
+---
+
+<div class="contact-form" data-contact-form>
+  <form class="contact-form__panel" data-state="default" novalidate>
+    <div class="contact-form__main">
+      <h3 class="contact-form__title">{form.title}</h3>
+      <Image class="contact-form__divider" src={divider} alt="" />
+      <p>{form.description}</p>
+    </div>
+
+    <div class="contact-form__fields">
+      <label class="field">
+        <span class="visually-hidden">{form.fields.name}</span>
+        <input name="name" type="text" autocomplete="name" placeholder={form.fields.name} required />
+      </label>
+      <label class="field">
+        <span class="visually-hidden">{form.fields.phone}</span>
+        <input name="phone" type="tel" autocomplete="tel" placeholder={form.fields.phone} required />
+      </label>
+      <Dropdown name="journey" placeholder={form.fields.journey} options={journeys.items.map((j) => j.title)} />
+      <label class="field">
+        <span class="visually-hidden">{form.fields.message}</span>
+        <textarea name="message" rows="3" placeholder={form.fields.message}></textarea>
+      </label>
+    </div>
+
+    <button class="contact-form__button" type="submit">{form.submit}</button>
+  </form>
+
+  <div class="contact-form__panel contact-form__panel--success" role="status" hidden>
+    <div class="contact-form__main">
+      <h3 class="contact-form__title" tabindex="-1">{form.success.title}</h3>
+      <Image class="contact-form__divider" src={dividerSuccess} alt="" />
+      <p>{form.success.text}</p>
+    </div>
+    <button class="contact-form__button" type="button" data-contact-form-ok>{form.success.button}</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-contact-form]').forEach((root) => {
+    const form = root.querySelector('form');
+    const success = root.querySelector<HTMLElement>('.contact-form__panel--success');
+    const ok = root.querySelector('[data-contact-form-ok]');
+    if (!form || !success) return;
+
+    // Помилка знімається, щойно поле стає валідним
+    form.addEventListener('input', (e) => {
+      const field = e.target as HTMLInputElement;
+      if (field.checkValidity()) field.removeAttribute('aria-invalid');
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+      form.querySelectorAll<HTMLInputElement>('[required]').forEach((field) => {
+        const filled = field.value.trim() !== '';
+        field.toggleAttribute('aria-invalid', !filled);
+        if (!filled) valid = false;
+      });
+      if (!valid) return;
+      // TODO: надіслати дані на бекенд, коли він з'явиться
+      form.reset();
+      form.hidden = true;
+      success.hidden = false;
+      // Фокус на «Success», щоб і екранний зчитувач, і клавіатура опинились у новому стані
+      success.querySelector<HTMLElement>('.contact-form__title')?.focus({ preventScroll: true });
+      success.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+
+    ok?.addEventListener('click', () => {
+      success.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
+    });
+  });
+</script>
+
+<style>
+  .contact-form__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding: var(--space-s);
+    border: var(--border) solid var(--color-brand);
+    background: var(--color-light);
+    /* Shadow з UI-kit: 4 рівні brand-тіні без розмиття */
+    box-shadow: var(--shadow-brand);
+    color: var(--color-brand);
+  }
+
+  .contact-form__panel[hidden] {
+    display: none;
+  }
+
+  /* Success з UI-kit: компактна панель, усе по центру; плавна поява */
+  .contact-form__panel--success {
+    align-items: center;
+    padding: var(--space-s);
+    animation: contact-form-in 0.4s ease both;
+  }
+
+  .contact-form__panel--success .contact-form__main {
+    align-self: stretch;
+  }
+
+  .contact-form__title:focus {
+    outline: none;
+  }
+
+  @keyframes contact-form-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-xs));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-form__panel--success {
+      animation: none;
+    }
+  }
+
+  .contact-form__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .contact-form__title {
+    font-family: var(--h3-font);
+    font-weight: var(--h3-weight);
+    font-size: var(--h3-size);
+    line-height: var(--h3-line);
+    font-feature-settings: 'calt' 0;
+    text-align: center;
+    color: var(--color-dark);
+  }
+
+  .contact-form__divider {
+    width: 100%;
+    height: var(--divider-height);
+  }
+
+  .contact-form__fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  /* Input з UI-kit */
+  .field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding-bottom: var(--space-s);
+    border-bottom: var(--border-thin) solid var(--color-brand);
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+  }
+
+  .field:hover,
+  .field:focus-within,
+  .field:has(input:not(:placeholder-shown)),
+  .field:has(textarea:not(:placeholder-shown)) {
+    opacity: 1;
+  }
+
+  .field:has([aria-invalid]) {
+    opacity: 1;
+    border-color: var(--color-error);
+  }
+
+  .field input,
+  .field textarea {
+    flex: 1 0 0;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--color-dark);
+    caret-color: var(--color-brand);
+    outline: none;
+    resize: none;
+  }
+
+  .field ::placeholder {
+    color: var(--color-dark);
+    opacity: 0.5;
+  }
+
+  .field [aria-invalid]::placeholder {
+    color: var(--color-error);
+    opacity: 1;
+  }
+
+  /* SecondaryButton з UI-kit */
+  .contact-form__button {
+    width: 100%;
+    padding: calc(var(--space-s) - var(--space-2xs)) var(--space-m) var(--space-s);
+    background: var(--color-brand);
+    color: var(--color-light);
+    font-family: var(--button-font);
+    font-weight: var(--button-weight);
+    font-size: var(--button-size);
+    line-height: var(--button-line);
+    letter-spacing: var(--button-tracking);
+    transition: background-color 0.3s ease;
+  }
+
+  .contact-form__button:hover,
+  .contact-form__button:focus-visible {
+    background: var(--color-dark);
+  }
+
+  @media (min-width: 1280px) {
+    .contact-form__panel:not(.contact-form__panel--success) {
+      padding: var(--space-m);
+    }
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

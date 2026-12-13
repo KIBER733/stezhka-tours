@@ -1,0 +1,92 @@
+---
+// CookieBanner з UI-kit. Показується, доки відвідувач не натисне «ok» (вибір зберігається в localStorage).
+import { getContent } from '../../utils/i18n';
+
+const cookies = getContent('cookies', Astro.url);
+---
+
+<div class="cookie-banner" role="region" aria-label="Cookies" data-cookie-banner hidden>
+  <p>
+    {cookies.text} <a class="link" href={cookies.link.href}>{cookies.link.label}</a>.
+  </p>
+  <button class="cookie-banner__button" type="button" data-cookie-ok>{cookies.button}</button>
+</div>
+
+<script>
+  const KEY = 'stezhka-cookies';
+  const banner = document.querySelector<HTMLElement>('[data-cookie-banner]');
+  if (banner && localStorage.getItem(KEY) !== 'accepted') {
+    banner.hidden = false;
+    banner.querySelector('[data-cookie-ok]')?.addEventListener('click', () => {
+      localStorage.setItem(KEY, 'accepted');
+      banner.hidden = true;
+    });
+  }
+</script>
+
+<style>
+  /* Mobile: на всю ширину внизу екрана; tablet і desktop — у лівому нижньому куті */
+  .cookie-banner {
+    position: fixed;
+    left: var(--page-padding);
+    right: var(--page-padding);
+    bottom: var(--page-padding);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding: var(--space-s);
+    border: var(--border) solid var(--color-brand);
+    background: var(--color-light);
+    box-shadow: var(--shadow-brand);
+    color: var(--color-dark);
+    animation: cookie-banner-in 0.4s ease both;
+  }
+
+  .cookie-banner[hidden] {
+    display: none;
+  }
+
+  .cookie-banner a {
+    color: var(--color-brand);
+  }
+
+  /* SecondaryButton з UI-kit */
+  .cookie-banner__button {
+    width: 100%;
+    padding: calc(var(--space-s) - var(--space-2xs)) var(--space-m) var(--space-s);
+    background: var(--color-brand);
+    color: var(--color-light);
+    font-family: var(--button-font);
+    font-weight: var(--button-weight);
+    font-size: var(--button-size);
+    line-height: var(--button-line);
+    letter-spacing: var(--button-tracking);
+    transition: background-color 0.3s ease;
+  }
+
+  .cookie-banner__button:hover,
+  .cookie-banner__button:focus-visible {
+    background: var(--color-dark);
+  }
+
+  @keyframes cookie-banner-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-s));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cookie-banner {
+      animation: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .cookie-banner {
+      right: auto;
+      width: var(--form-width);
+    }
+  }
+</style>

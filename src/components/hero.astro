@@ -1,0 +1,268 @@
+---
+import { Image } from 'astro:assets';
+import PrimaryButton from './ui/PrimaryButton.astro';
+import Handwriting from './ui/Handwriting.astro';
+import { asset } from '../utils/asset';
+import { getContent } from '../utils/i18n';
+
+const hero = getContent('hero', Astro.url);
+---
+
+<section class="hero">
+  <!-- Заголовок і підзаголовок підганяються по ширині кожен окремо -->
+  <div class="hero__headline">
+    <div class="hero__fit" data-fit>
+      <h1 class="hero__title" data-fit-target data-anim="write">{hero.title}<Handwriting id="hero-write" text={hero.title} /></h1>
+    </div>
+    <div class="hero__fit" data-fit>
+      <p class="hero__subtitle" data-fit-target data-anim="title">{hero.subtitle}</p>
+    </div>
+  </div>
+
+  <Image class="hero__flag" data-drift="-0.14" data-live="flag" src={asset(hero.images.flag.src)} alt={hero.images.flag.alt} />
+
+  <div class="hero__aside">
+    <p class="hero__description" data-anim="text">{hero.description}</p>
+    <a class="hero__film" href={hero.film.href}>
+      <Image src={asset(hero.film.icon)} alt="" />
+      <span class="link link--on">{hero.film.label}</span>
+    </a>
+    <PrimaryButton href={hero.button.href} label={hero.button.label} />
+  </div>
+
+  <Image
+    class="hero__landscape hero__landscape--desktop"
+    data-drift="-0.06"
+    data-draw="outline"
+    src={asset(hero.images.landscape.src)}
+    alt={hero.images.landscape.alt}
+    loading="eager"
+  />
+  <Image
+    class="hero__landscape hero__landscape--mobile"
+    data-drift="-0.06"
+    data-draw="outline"
+    src={asset(hero.images.landscapeMobile.src)}
+    alt={hero.images.landscapeMobile.alt}
+    loading="eager"
+  />
+</section>
+
+<style>
+  /* Mobile: заголовок на всю ширину, під ним дві колонки (текст | кнопка), пейзаж на всю ширину */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-s);
+    padding: var(--space-s) var(--page-padding) 0;
+    color: var(--color-brand);
+  }
+
+  .hero__headline {
+    --fit-scale: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .hero__title {
+    width: max-content;
+    font-family: var(--h1-font);
+    font-weight: var(--h1-weight);
+    font-size: calc(var(--h1-size) * var(--fit-scale));
+    line-height: var(--h1-line);
+    white-space: nowrap;
+    color: var(--color-dark);
+  }
+
+  .hero__subtitle {
+    font-family: var(--h3-font);
+    font-weight: var(--h3-weight);
+    font-size: var(--h3-size);
+    line-height: var(--h3-line);
+    font-feature-settings: 'calt' 0;
+  }
+
+  .hero__flag,
+  .hero__landscape--desktop {
+    display: none;
+  }
+
+  .hero__aside {
+    display: grid;
+    grid-template-columns: var(--grid-mobile);
+    grid-template-rows: auto 1fr;
+    gap: var(--space-s);
+  }
+
+  .hero__description {
+    grid-area: 1 / 1;
+  }
+
+  .hero__film {
+    grid-area: 2 / 1;
+    align-self: start;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--nav-font);
+    font-weight: var(--nav-weight);
+    font-size: var(--nav-size);
+    line-height: var(--nav-line);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .hero__film img {
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .hero__aside > :global(.primary-button) {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .hero__landscape {
+    width: calc(100% + 2 * var(--page-padding));
+    max-width: none;
+    height: auto;
+    margin-inline: calc(-1 * var(--page-padding));
+  }
+
+  .hero__fit {
+    --fit-scale: 1;
+  }
+
+  /* Tablet і desktop: підзаголовок в один рядок на всю ширину */
+  @media (min-width: 768px) {
+    .hero__subtitle {
+      width: max-content;
+      font-size: calc(var(--h3-size) * var(--fit-scale));
+      white-space: nowrap;
+    }
+  }
+
+  /* Tablet: текст на ліву половину, кнопка — праворуч; пейзаж — desktop-версія */
+  @media (min-width: 768px) and (max-width: 1279px) {
+    .hero__aside {
+      grid-template-columns: var(--grid-mobile);
+    }
+
+    .hero__aside > :global(.primary-button) {
+      justify-self: end;
+    }
+
+    .hero__landscape--desktop {
+      display: block;
+    }
+
+    .hero__landscape--mobile {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .hero__flag,
+    .hero__landscape--desktop {
+      display: block;
+    }
+
+    .hero__landscape--mobile {
+      display: none;
+    }
+
+    .hero__subtitle {
+      font-size: calc(var(--h3-size) * var(--fit-scale));
+      white-space: nowrap;
+    }
+
+    .hero__film {
+      align-self: auto;
+    }
+
+    .hero__film img {
+      width: auto;
+      height: auto;
+    }
+
+    .hero {
+      display: grid;
+      /* заголовок | відступ до прапора | прапор | відступ | права колонка */
+      grid-template-columns: minmax(0, 1fr) var(--space-s) var(--col-width) var(--space-xl) var(--col-width);
+      grid-template-rows: auto auto;
+      row-gap: var(--space-m);
+      padding: var(--space-l) var(--page-padding) 0;
+      color: var(--color-brand);
+    }
+
+    .hero__headline {
+      grid-area: 1 / 1;
+      --fit-scale: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-m);
+      white-space: nowrap;
+    }
+
+    .hero__title {
+      font-family: var(--h1-font);
+      font-weight: var(--h1-weight);
+      font-size: calc(var(--h1-size) * var(--fit-scale));
+      line-height: var(--h1-line);
+      color: var(--color-dark);
+      width: max-content;
+    }
+
+    .hero__subtitle {
+      font-family: var(--h3-font);
+      font-weight: var(--h3-weight);
+      font-size: calc(var(--h3-size) * var(--fit-scale));
+      line-height: var(--h3-line);
+      font-feature-settings: 'calt' 0;
+    }
+
+    .hero__flag {
+      grid-area: 1 / 3;
+      width: var(--col-width);
+      height: auto;
+    }
+
+    .hero__aside {
+      grid-column: 5;
+      grid-row: 1 / span 2;
+      align-self: start;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-m);
+    }
+
+    .hero__film {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--nav-font);
+      font-weight: var(--nav-weight);
+      font-size: var(--nav-size);
+      line-height: var(--nav-line);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .hero__landscape {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: calc(100% + 2 * var(--page-padding));
+      max-width: none;
+      height: auto;
+      margin-inline: calc(-1 * var(--page-padding));
+    }
+  }
+</style>
+
+<script>
+  // STEZHKA на всю ширину колонки (до прапора), підзаголовок масштабується разом із ним.
+  import { initFitText } from '../scripts/fit-text';
+  initFitText();
+</script>

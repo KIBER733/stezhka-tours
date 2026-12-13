@@ -1,0 +1,18 @@
+{
+  "title": ["Nine years", "On the trail"],
+  "paragraphs": [
+    "It started in 2017 with two friends, an old Land Cruiser and one route through the Carpathians. Since then we've walked every trail ourselves, tested each journey on our own friends and families, and kept rewriting the details until they felt right. We still build routes the slow way — because that's the only way they come out honest.",
+    "The numbers below are not about scale. They're about trust. Almost half of our guests travel with us more than once, many bring friends the second time, and some now know our hosts by name. Every review is a story we're proud of, and every return is the best proof that we're doing it right.",
+    "Behind every figure there are real people: guides who still lead the regions they grew up in, families who open their homes and kitchens, winemakers, shepherds and craftspeople who share their work with our guests. When you travel with STEZHKA, your money stays in the villages you visit — and that matters to us as much as the view from the top."
+  ],
+  "figures": [
+    { "value": "6", "label": ["authored", "routes"] },
+    { "value": "2k+", "label": ["travellers", "since 2017"] },
+    { "value": "4.95", "label": ["average", "rating"] },
+    { "value": "7", "label": ["max persons", "in group"] }
+  ],
+  "images": {
+    "heron": { "src": "figures/heron.svg", "alt": "" },
+    "nightingale": { "src": "figures/nightingale.svg", "alt": "" }
+  }
+}

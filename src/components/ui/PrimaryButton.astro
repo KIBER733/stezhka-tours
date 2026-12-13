@@ -1,0 +1,52 @@
+---
+// PrimaryButton з UI-kit: коло, Default — brand, Hover — dark.
+interface Props {
+  href?: string;
+  label: string | string[];
+}
+const { href, label } = Astro.props;
+const lines = Array.isArray(label) ? label : [label];
+---
+
+{href ? (
+  <a class="primary-button" href={href}>
+    <span class="primary-button__label" data-anim="text">{lines.map((line) => <span>{line}</span>)}</span>
+  </a>
+) : (
+  <button class="primary-button" type="button">
+    <span class="primary-button__label" data-anim="text">{lines.map((line) => <span>{line}</span>)}</span>
+  </button>
+)}
+
+<style>
+  .primary-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--button-primary-size);
+    aspect-ratio: 1;
+    padding-bottom: calc(var(--space-2xs) * 2);
+    border-radius: 50%;
+    background: var(--color-brand);
+    color: var(--color-light);
+    transition: background-color 0.3s ease;
+  }
+
+  .primary-button:hover,
+  .primary-button:focus-visible {
+    background: var(--color-dark);
+  }
+
+  .primary-button__label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--button-font);
+    font-weight: var(--button-weight);
+    font-size: var(--button-size);
+    line-height: var(--button-line);
+    letter-spacing: var(--button-tracking);
+    white-space: nowrap;
+  }
+</style>

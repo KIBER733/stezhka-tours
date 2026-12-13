@@ -1,0 +1,54 @@
+---
+// ArrowButton з UI-kit: Default — обведення light, Hover — заливка light, стрілка dark.
+import { asset } from '../../utils/asset';
+
+interface Props {
+  direction: 'up' | 'down';
+  label: string;
+  [key: string]: unknown;
+}
+const { direction, label, ...attrs } = Astro.props;
+const icon = asset(`ui/icon-arrow-${direction}.svg`);
+---
+
+<button class="arrow-button" type="button" aria-label={label} {...attrs}>
+  <span class="arrow-button__icon" style={`--icon: url(${icon.src})`}></span>
+</button>
+
+<style>
+  .arrow-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--button-arrow-size);
+    aspect-ratio: 1;
+    border: var(--border-thin) solid var(--color-light);
+    border-radius: 50%;
+    color: var(--color-light);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .arrow-button:hover,
+  .arrow-button:focus-visible {
+    background: var(--color-light);
+    color: var(--color-dark);
+  }
+
+  .arrow-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .arrow-button:disabled:hover {
+    background: none;
+    color: var(--color-light);
+  }
+
+  /* Іконка з Figma як маска — колір береться з currentColor */
+  .arrow-button__icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+  }
+</style>

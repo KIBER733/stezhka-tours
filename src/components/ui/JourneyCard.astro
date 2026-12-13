@@ -1,0 +1,437 @@
+---
+// Картка маршруту (Carousel / Platform=Desktop з UI-kit).
+import { Image } from 'astro:assets';
+import PrimaryButton from './PrimaryButton.astro';
+import { asset } from '../../utils/asset';
+
+interface Props {
+  item: {
+    title: string;
+    dates: string;
+    description: string;
+    price: string;
+    region: string;
+    duration: string;
+    level: string;
+    benefits: string[];
+    image: { src: string; alt: string };
+  };
+  labels: { dates: string; region: string; duration: string; level: string; flip: string };
+  button: string[];
+  decoration: string;
+}
+
+const { item, labels, button, decoration } = Astro.props;
+const divider = asset('ui/divider.svg');
+const check = asset('ui/icon-checkmark-circle.svg');
+const details = [
+  { label: labels.region, value: item.region },
+  { label: labels.duration, value: item.duration },
+  { label: labels.level, value: item.level },
+];
+---
+
+<article class="card" data-card>
+  <div class="card__flipper" aria-label={labels.flip}>
+  <!-- Лицьовий бік (на mobile: фото, назва, дати, опис, ціна й кнопка) -->
+  <div class="card__face card__face--front">
+  <div class="card__inner">
+    <div class="card__text">
+      <div class="card__main">
+        <h3 class="card__title">{item.title}</h3>
+        <Image class="card__divider" src={divider} alt="" />
+        <p class="card__string">
+          <span class="card__caption">{labels.dates}</span>
+          <span class="card__value card__value--dark">{item.dates}</span>
+        </p>
+        <Image class="card__divider" src={divider} alt="" />
+        <p>{item.description}</p>
+      </div>
+      <div class="card__cta">
+        <PrimaryButton label={button} />
+        <span class="card__price">{item.price}</span>
+      </div>
+    </div>
+
+    <div class="card__photo">
+      <Image data-drift="frame" src={asset(item.image.src)} alt={item.image.alt} widths={[400, 800, 1200]} sizes="(min-width: 768px) 600px, 400px" />
+    </div>
+
+    <div class="card__info">
+      <div class="card__details">
+        {details.map((d) => (
+          <>
+            <p class="card__string">
+              <span class="card__caption">{d.label}</span>
+              <span class="card__value">{d.value}</span>
+            </p>
+            <Image class="card__divider" src={divider} alt="" />
+          </>
+        ))}
+      </div>
+      <Image class="card__decoration" src={asset(decoration)} alt="" />
+      <ul class="card__benefits">
+        {item.benefits.map((b) => (
+          <li>
+            <Image src={check} alt="" />
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  </div>
+
+  <!-- Зворотний бік — лише на mobile (Carousel / Platform=Details): фото, назва, деталі, переваги -->
+  <div class="card__face card__face--back" inert>
+    <div class="card__inner">
+      <div class="card__photo">
+        <Image data-drift="frame" src={asset(item.image.src)} alt="" widths={[400, 800, 1200]} sizes="(min-width: 768px) 600px, 400px" />
+      </div>
+      <p class="card__title">{item.title}</p>
+      <div class="card__back-info">
+        <div class="card__details">
+          {details.map((d) => (
+            <>
+              <Image class="card__divider" src={divider} alt="" />
+              <p class="card__string">
+                <span class="card__caption">{d.label}</span>
+                <span class="card__value">{d.value}</span>
+              </p>
+            </>
+          ))}
+          <Image class="card__divider" src={divider} alt="" />
+        </div>
+        <ul class="card__benefits">
+          {item.benefits.map((b) => (
+            <li>
+              <Image src={check} alt="" />
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+  </div>
+</article>
+
+<script>
+  // Mobile: картка перевертається по тапу (крім кнопки) або Enter/Space
+  const mobile = matchMedia('(max-width: 767px)');
+  document.querySelectorAll<HTMLElement>('[data-card]').forEach((card) => {
+    const flipper = card.querySelector<HTMLElement>('.card__flipper');
+    const front = card.querySelector<HTMLElement>('.card__face--front');
+    const back = card.querySelector<HTMLElement>('.card__face--back');
+    if (!flipper || !front || !back) return;
+
+    const setFlipped = (on: boolean) => {
+      card.classList.toggle('is-flipped', on);
+      // прихований бік недоступний для фокусу й екранних зчитувачів
+      front.inert = on;
+      back.inert = !on;
+    };
+    const flip = () => mobile.matches && setFlipped(!card.classList.contains('is-flipped'));
+    const sync = () => {
+      if (mobile.matches) flipper.setAttribute('tabindex', '0');
+      else {
+        flipper.removeAttribute('tabindex');
+        setFlipped(false);
+      }
+    };
+
+    flipper.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a, button')) return;
+      flip();
+    });
+    flipper.addEventListener('keydown', (e) => {
+      if (e.target !== flipper || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault();
+      flip();
+    });
+    mobile.addEventListener('change', sync);
+    sync();
+  });
+</script>
+
+<style>
+  /* Mobile (Carousel / Platform=Mobile): фото зверху, під ним текст; деталі й переваги — лише на desktop */
+  .card {
+    color: var(--color-brand);
+    perspective: 2500px;
+  }
+
+  /* Обидва боки лежать в одній клітинці; переворот — rotateY */
+  .card__flipper {
+    display: grid;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+  }
+
+  .card.is-flipped .card__flipper {
+    transform: rotateY(180deg);
+  }
+
+  .card__flipper:focus-visible {
+    outline: var(--border) solid var(--color-light);
+    outline-offset: var(--space-2xs);
+  }
+
+  .card__face {
+    grid-area: 1 / 1;
+    padding: var(--border);
+    border: var(--border) solid var(--color-light);
+    background: var(--color-brand);
+    backface-visibility: hidden;
+  }
+
+  .card__face--back {
+    transform: rotateY(180deg);
+  }
+
+  .card__face--front .card__inner {
+    cursor: pointer;
+  }
+
+  .card__back-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card__flipper {
+      transition: none;
+    }
+  }
+
+  /* Tablet і desktop: без перевороту, лише лицьовий бік */
+  @media (min-width: 768px) {
+    .card {
+      perspective: none;
+    }
+
+    .card__face--back {
+      display: none;
+    }
+
+    .card__face--front .card__inner {
+      cursor: auto;
+    }
+  }
+
+  .card__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    height: 100%;
+    padding: var(--space-s);
+    background: var(--color-light);
+  }
+
+  .card__text {
+    order: 1;
+    flex: 1 0 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-s);
+  }
+
+  .card__main,
+  .card__details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .card__title {
+    font-family: var(--h3-font);
+    font-weight: var(--h3-weight);
+    font-size: var(--h3-size);
+    line-height: var(--h3-line);
+    font-feature-settings: 'calt' 0;
+    color: var(--color-dark);
+  }
+
+  .card__divider {
+    width: 100%;
+    height: var(--divider-height);
+  }
+
+  .card__string {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .card__caption {
+    font-family: var(--caption-font);
+    font-weight: var(--caption-weight);
+    font-size: var(--caption-size);
+    line-height: var(--caption-line);
+  }
+
+  .card__value--dark {
+    color: var(--color-dark);
+  }
+
+  .card__cta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .card__price {
+    order: -1;
+    flex: 1 0 0;
+    font-family: var(--h3-font);
+    font-weight: var(--h3-weight);
+    font-size: var(--h3-size);
+    line-height: var(--h3-line);
+    font-feature-settings: 'calt' 0;
+    white-space: nowrap;
+  }
+
+  /* Фото завжди 16:9. Картинка лежить абсолютно, щоб її власний розмір не розпирав картку */
+  .card__photo {
+    position: relative;
+    flex: none;
+    aspect-ratio: var(--photo-ratio);
+    overflow: hidden;
+  }
+
+  .card__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  /* Фото попередньої картки, що згоряє, і полотно з вогнем (scripts/burn.ts) */
+  .card__photo :global(.card__cover) {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  :global(.fire) {
+    position: absolute;
+    z-index: 2;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  /* Запас для паралаксу всередині рамки (scripts/drift.ts) */
+  :global(.js-anim) .card__photo img {
+    scale: 1.16;
+  }
+
+  .card__info {
+    display: none;
+  }
+
+  .card__decoration {
+    width: 100%;
+    height: auto;
+  }
+
+  .card__benefits {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    list-style: none;
+  }
+
+  .card__benefits li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .card__benefits img {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    flex-shrink: 0;
+  }
+
+  /* Tablet і desktop: ліворуч текст, праворуч фото 16:9, під ним деталі й переваги */
+  @media (min-width: 768px) {
+    .card__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) min(56%, var(--card-photo-height) * var(--photo-ratio));
+      grid-template-rows: auto 1fr;
+      column-gap: var(--space-m);
+    }
+
+    .card__text {
+      grid-area: 1 / 1 / 3 / 2;
+    }
+
+    .card__title {
+      font-size: var(--subtitle-size);
+    }
+
+    .card__cta {
+      --button-primary-size: var(--card-button-size);
+    }
+
+    .card__price {
+      order: 0;
+      flex: none;
+      font-family: var(--subtitle-font);
+      font-weight: var(--subtitle-weight);
+      font-size: var(--subtitle-size);
+      line-height: var(--subtitle-line);
+    }
+
+    .card__photo {
+      grid-area: 1 / 2;
+    }
+
+    .card__info {
+      grid-area: 2 / 2;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: var(--space-s);
+    }
+
+    .card__decoration {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .card__inner {
+      padding: var(--space-m);
+    }
+  }
+
+  /* Досить місця — великий заголовок і бандура поруч із перевагами */
+  @media (min-width: 1440px) and (min-height: 880px) {
+    .card__title {
+      font-size: var(--h3-size);
+    }
+
+    .card__info {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card__decoration {
+      display: block;
+      order: 1;
+    }
+  }
+
+  /* Низький екран (ноутбук): менші поля картки */
+  @media (min-width: 1280px) and (max-height: 879px) {
+    .card__inner {
+      padding: var(--space-s);
+    }
+  }
+</style>

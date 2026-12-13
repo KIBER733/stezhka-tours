@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import Accordion from './ui/Accordion.astro';
+import { asset } from '../utils/asset';
+import { getContent } from '../utils/i18n';
+
+const faq = getContent('faq', Astro.url);
+
+// Дві колонки по черзі: перша половина питань ліворуч, друга — праворуч
+const half = Math.ceil(faq.items.length / 2);
+const columns = [faq.items.slice(0, half), faq.items.slice(half)];
+---
+
+<section class="faq" id="faq">
+  <header class="faq__header" data-drift="0.05">
+    <h2 class="faq__title" data-anim="title">
+      {faq.title.map((line) => <span>{line}</span>)}
+    </h2>
+    <Image class="faq__image" data-live="hedgehog" src={asset(faq.image.src)} alt={faq.image.alt} />
+    <p class="faq__description" data-anim="text">{faq.description}</p>
+  </header>
+
+  <div class="faq__list">
+    {columns.map((items, c) => (
+      <div class="faq__column">
+        {items.map((item, i) => (
+          <Accordion id={`faq-${c * half + i + 1}`} question={item.question} answer={item.answer} />
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  /* Mobile: заголовок, опис і питання одним стовпчиком; без їжака */
+  .faq {
+    padding: var(--space-m) var(--page-padding) var(--space-2xl);
+    color: var(--color-light);
+  }
+
+  .faq__header {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-s);
+  }
+
+  .faq__title {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--h2-font);
+    font-weight: var(--h2-weight);
+    font-size: var(--h2-size);
+    line-height: var(--h2-line);
+    letter-spacing: var(--h2-tracking);
+    font-feature-settings: 'calt' 0;
+    text-transform: uppercase;
+  }
+
+  .faq__image {
+    display: none;
+  }
+
+  .faq__list {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--space-m);
+  }
+
+  /* Tablet і desktop: заголовок в один рядок */
+  @media (min-width: 768px) {
+    .faq__title {
+      flex-direction: row;
+      column-gap: var(--word-gap);
+      white-space: nowrap;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1279px) {
+    /* Дві колонки по 4 питання */
+    .faq__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--page-padding);
+      align-items: start;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .faq__image {
+      display: block;
+    }
+
+    .faq {
+      padding: var(--space-2xl) var(--page-padding);
+      color: var(--color-light);
+    }
+
+    .faq__header {
+      display: grid;
+      grid-template-columns: var(--grid-fluid);
+      align-items: center;
+    }
+
+    .faq__title {
+      grid-area: 1 / 1 / 2 / 8;
+      font-family: var(--h2-font);
+      font-weight: var(--h2-weight);
+      font-size: var(--h2-size);
+      line-height: var(--h2-line);
+      letter-spacing: var(--h2-tracking);
+      font-feature-settings: 'calt' 0;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Їжак стоїть за колонку з відступом лівіше від опису */
+    .faq__image {
+      grid-area: 1 / 8 / 2 / 10;
+      justify-self: end;
+      width: var(--col-width);
+      height: auto;
+      margin-right: calc(var(--col-width) + var(--space-xl));
+    }
+
+    .faq__description {
+      grid-area: 1 / 9 / 2 / 10;
+      justify-self: end;
+      width: var(--col-width);
+    }
+
+    /* Дві колонки по 4 питання, відступ між ними — як поля сторінки */
+    .faq__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--page-padding);
+      align-items: start;
+      margin-top: var(--space-m);
+    }
+  }
+</style>

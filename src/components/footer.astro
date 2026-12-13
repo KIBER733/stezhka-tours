@@ -1,0 +1,212 @@
+---
+import TextureBg from './ui/TextureBg.astro';
+import Handwriting from './ui/Handwriting.astro';
+import { getContent } from '../utils/i18n';
+
+const footer = getContent('footer', Astro.url);
+const navbar = getContent('navbar', Astro.url);
+---
+
+<TextureBg flush flatBottom>
+  <footer class="footer">
+    <div class="footer__brand" data-fit>
+      <p class="footer__title" data-fit-target data-anim="write">{footer.title}<Handwriting id="footer-write" text={footer.title} /></p>
+    </div>
+
+    <nav class="footer__col footer__col--nav">
+      <h2 class="footer__heading">{footer.navigationTitle}</h2>
+      <ul class="footer__links" data-anim="text">
+        {navbar.menu.map((item) => <li><a class="link" href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="footer__col footer__col--social">
+      <h2 class="footer__heading">{footer.socialTitle}</h2>
+      <ul class="footer__links" data-anim="text">
+        {footer.social.map((item) => (
+          <li><a class="link" href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <p class="footer__copyright">{footer.copyright}</p>
+    <a class="link footer__legal" href={footer.legal.href}>{footer.legal.label}</a>
+    <p class="footer__credit">{footer.credit}</p>
+  </footer>
+</TextureBg>
+
+<script>
+  // STEZHKA у футері — fit text на ширину лівої частини
+  import { initFitText } from '../scripts/fit-text';
+  initFitText();
+</script>
+
+<style>
+  /* Mobile: STEZHKA на всю ширину, далі дві колонки (навігація | соцмережі й політика під ними, копірайт | автор) */
+  .footer {
+    display: grid;
+    grid-template-columns: var(--grid-mobile);
+    column-gap: var(--space-s);
+    /* Невидиме поле шрифту STEZHKA нижче за напис: без clip воно подовжує сторінку світлою смугою */
+    overflow-y: clip;
+    padding: var(--space-m) var(--page-padding) var(--space-s);
+    color: var(--color-light);
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+    --fit-scale: 1;
+  }
+
+  .footer__title {
+    width: max-content;
+    font-family: var(--h1-font);
+    font-weight: var(--h1-weight);
+    font-size: calc(var(--h1-size) * var(--fit-scale));
+    line-height: var(--h1-line);
+    white-space: nowrap;
+  }
+
+  /* Обидві колонки в одному ряду (явно: інакше політика в цьому ж ряду зсуває соцмережі нижче) */
+  .footer__col {
+    grid-row: 2;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin-top: var(--space-m);
+    white-space: nowrap;
+  }
+
+  .footer__col--nav {
+    grid-column: 1;
+  }
+
+  .footer__col--social {
+    grid-column: 2;
+  }
+
+  .footer__heading {
+    font-family: var(--subtitle-font);
+    font-weight: var(--subtitle-weight);
+    font-size: var(--subtitle-size);
+    line-height: var(--subtitle-line);
+    font-feature-settings: 'calt' 0;
+  }
+
+  .footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    list-style: none;
+    font-family: var(--button-font);
+    font-weight: var(--button-weight);
+    font-size: var(--button-size);
+    line-height: var(--button-line);
+    letter-spacing: var(--button-tracking);
+  }
+
+  .footer__copyright,
+  .footer__credit {
+    justify-self: start;
+    margin-top: var(--space-m);
+  }
+
+  /* Під соцмережами, на рівні останнього пункту навігації */
+  .footer__legal {
+    grid-area: 2 / 2;
+    place-self: end start;
+    font-family: var(--nav-font);
+    font-weight: var(--nav-weight);
+    font-size: var(--nav-size);
+    line-height: var(--nav-line);
+    text-transform: uppercase;
+    --link-line: 100%;
+  }
+
+  /* «Політика приватності» довша за колонку — у два рядки */
+  .footer__legal:lang(uk) {
+    width: min-content;
+  }
+
+  .footer__copyright {
+    grid-area: 3 / 1;
+    text-wrap: balance;
+  }
+
+  .footer__credit {
+    grid-area: 3 / 2;
+  }
+
+  /* Два рядки, як у макеті */
+  @media (max-width: 767px) {
+    .footer__credit {
+      max-width: 9em;
+    }
+  }
+
+  /* Desktop: STEZHKA ліворуч, праворуч дві колонки посилань рівно на її висоту —
+     заголовки по верхньому краю напису, копірайт і автор по нижньому */
+  @media (min-width: 1280px) {
+    .footer {
+      /* Напис тягнеться разом з екраном, тож посилання зменшуються разом із ним */
+      --subtitle-size: var(--footer-heading-size);
+      --button-size: var(--footer-link-size);
+      --nav-size: var(--footer-nav-size);
+      grid-template-columns: var(--grid-footer);
+      grid-template-rows: auto 1fr;
+      column-gap: 0;
+      /* Зверху більше: рваний край текстури не має заходити на заголовки колонок */
+      padding: calc(var(--space-l) + var(--space-m)) var(--page-padding) var(--space-l);
+    }
+
+    .footer__brand {
+      grid-area: 1 / 1 / 3 / 2;
+    }
+
+    .footer__col {
+      grid-row: 1;
+      gap: var(--footer-gap);
+      margin-top: 0;
+    }
+
+    .footer__links {
+      gap: var(--footer-gap);
+    }
+
+    .footer__col--nav {
+      grid-column: 3;
+    }
+
+    .footer__col--social {
+      grid-column: 5;
+    }
+
+    /* На рівні останнього пункту навігації */
+    .footer__legal {
+      grid-area: 1 / 5;
+    }
+
+    .footer__legal:not(:hover, :focus-visible) {
+      --link-line: 0%;
+    }
+
+    .footer__copyright,
+    .footer__credit {
+      align-self: end;
+      margin-top: var(--space-2xs);
+      font-size: var(--footer-text-size);
+      text-wrap: balance;
+    }
+
+    .footer__copyright {
+      grid-area: 2 / 3;
+    }
+
+    /* Два рядки, як у макеті */
+    .footer__credit {
+      grid-area: 2 / 5;
+      max-width: 9em;
+    }
+  }
+</style>

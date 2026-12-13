@@ -1,0 +1,126 @@
+---
+// Текстова сторінка (Privacy Policy, Terms of Use): заголовок + контент з Markdown у слоті.
+interface Props {
+  title: string;
+  updated?: string;
+}
+const { title, updated } = Astro.props;
+---
+
+<article class="legal">
+  <header class="legal__header">
+    <h1 class="legal__title" data-anim="title">{title}</h1>
+    {updated && <p class="legal__updated">{updated}</p>}
+  </header>
+  <div class="legal__content">
+    <slot />
+  </div>
+</article>
+
+<style>
+  /* Mobile: заголовок H2 по центру, під ним текст на всю ширину */
+  .legal {
+    display: grid;
+    gap: var(--space-m);
+    padding: var(--space-s) var(--page-padding) var(--section-gap);
+    color: var(--color-brand);
+  }
+
+  .legal__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    text-align: center;
+  }
+
+  .legal__title {
+    font-family: var(--h2-font);
+    font-weight: var(--h2-weight);
+    font-size: var(--h2-size);
+    line-height: var(--h2-line);
+    letter-spacing: var(--h2-tracking);
+    text-transform: uppercase;
+    font-feature-settings: 'calt' 0;
+    color: var(--color-dark);
+  }
+
+  .legal__updated {
+    font-family: var(--caption-font);
+    font-weight: var(--caption-weight);
+    font-size: var(--caption-size);
+    line-height: var(--caption-line);
+  }
+
+  .legal__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    color: var(--color-dark);
+  }
+
+  .legal__content :global(h2) {
+    margin-top: var(--space-m);
+    font-family: var(--subtitle-font);
+    font-weight: var(--subtitle-weight);
+    font-size: var(--subtitle-size);
+    line-height: var(--subtitle-line);
+    font-feature-settings: 'calt' 0;
+    color: var(--color-dark);
+  }
+
+  .legal__content :global(ul) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-left: var(--space-s);
+  }
+
+  .legal__content :global(strong) {
+    color: var(--color-dark);
+  }
+
+  .legal__content :global(a) {
+    color: var(--color-brand);
+  }
+
+  .legal__content :global(a:hover) {
+    color: var(--color-dark);
+  }
+
+  /* Mobile: підзаголовок → текст 20px, між розділами 40px */
+  @media (max-width: 767px) {
+    .legal__content :global(h2) {
+      margin-top: var(--space-s);
+    }
+
+    .legal__content :global(h2:first-child) {
+      margin-top: 0;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .legal {
+      padding-top: var(--space-l);
+    }
+
+    .legal__header {
+      gap: var(--space-s);
+    }
+  }
+
+  /* Desktop: текст у центральній колонці 1118 з 1920 */
+  @media (min-width: 1280px) {
+    .legal {
+      grid-template-columns: var(--grid-stage);
+    }
+
+    .legal__header {
+      grid-column: 1 / -1;
+    }
+
+    .legal__content {
+      grid-column: 2;
+    }
+  }
+</style>

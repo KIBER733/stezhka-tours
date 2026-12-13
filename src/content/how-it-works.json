@@ -1,0 +1,29 @@
+{
+  "title": ["From first message", "to last sunset"],
+  "steps": [
+    {
+      "number": "01",
+      "title": "Choose your route",
+      "text": "Pick one of our journeys or tell us what you dream of. We'll reply within 24 hours."
+    },
+    {
+      "number": "02",
+      "title": "Talk to your guide",
+      "text": "A short call with the person who'll lead your group. No call centres, no scripts."
+    },
+    {
+      "number": "03",
+      "title": "We handle the details",
+      "text": "Stays, transfers, meals, tickets and permits. You just pack."
+    },
+    {
+      "number": "04",
+      "title": "Go slow",
+      "text": "Small group, flexible pace, time to stop wherever the view asks you to."
+    }
+  ],
+  "images": {
+    "mountains": { "src": "how/mountains.svg", "alt": "" },
+    "trail": { "src": "how/trail.svg", "alt": "" }
+  }
+}

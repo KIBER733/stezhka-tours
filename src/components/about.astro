@@ -1,0 +1,306 @@
+---
+import { Image } from 'astro:assets';
+import PhotoCard from './ui/PhotoCard.astro';
+import { asset } from '../utils/asset';
+import { getContent } from '../utils/i18n';
+
+const about = getContent('about', Astro.url);
+---
+
+<section class="about" id="about" data-parallax>
+  <h2 class="about__title" data-drift="0.05" data-anim="title">
+    {about.title.map((line) => <span>{line}</span>)}
+  </h2>
+
+  <div class="about__text">
+    {about.paragraphs.map((p) => <p data-anim="text">{p}</p>)}
+  </div>
+
+  <figure class="about__quote">
+    <Image class="about__avatar" src={asset(about.quote.avatar.src)} alt={about.quote.avatar.alt} />
+    <div class="about__quote-text">
+      <blockquote data-anim="text">{about.quote.text}</blockquote>
+      <figcaption>{about.quote.author}</figcaption>
+    </div>
+  </figure>
+
+  <ul class="about__features">
+    {about.features.map((f) => (
+      <li class="about__feature">
+        <Image src={asset(f.icon)} alt="" data-draw={f.icon.match(/icon-(\w+)/)?.[1]} />
+        <div>
+          <h3 class="about__feature-title" data-anim="title">{f.title}</h3>
+          <p data-anim="text">{f.text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <div class="about__photos" aria-hidden="true">
+    {about.photos.map((photo, i) => (
+      <div class="about__photo" data-parallax-item>
+        <div data-drift={[0.06, 0.16, 0.1, 0.2][i % 4]}>
+          <PhotoCard src={photo.src} alt={photo.alt} />
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  /* Mobile: заголовок, текст, переваги, цитата — стовпчиком; без фото */
+  .about {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--section-gap);
+    padding: var(--space-m) var(--page-padding) 0;
+    color: var(--color-brand);
+  }
+
+  .about__title {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--h2-font);
+    font-weight: var(--h2-weight);
+    font-size: var(--h2-size);
+    line-height: var(--h2-line);
+    letter-spacing: var(--h2-tracking);
+    font-feature-settings: 'calt' 0;
+    text-transform: uppercase;
+    color: var(--color-dark);
+  }
+
+  .about__text {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-s);
+    margin-top: var(--space-s);
+  }
+
+  .about__features {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+    list-style: none;
+  }
+
+  .about__feature {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .about__feature img {
+    width: var(--icon-size-l);
+    height: var(--icon-size-l);
+    flex-shrink: 0;
+  }
+
+  .about__feature-title {
+    font-family: var(--subtitle-font);
+    font-weight: var(--subtitle-weight);
+    font-size: var(--subtitle-size);
+    line-height: var(--subtitle-line);
+    font-feature-settings: 'calt' 0;
+  }
+
+  .about__quote {
+    order: 2;
+    display: flex;
+    align-items: flex-start;
+    column-gap: var(--space-s);
+    margin-top: var(--space-m);
+  }
+
+  .about__avatar {
+    flex-shrink: 0;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    border-radius: 50%;
+  }
+
+  .about__quote-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .about__quote-text blockquote {
+    font-family: var(--quote-font);
+    font-weight: var(--quote-weight);
+    font-size: var(--quote-size);
+    line-height: var(--quote-line);
+    font-feature-settings: 'calt' 0;
+    text-align: justify;
+    /* висяча лапка « */
+    text-indent: -0.45em;
+  }
+
+  .about__photos {
+    display: none;
+  }
+
+  /* Tablet: другий рядок заголовка зсунутий, як на desktop */
+  @media (min-width: 768px) and (max-width: 1279px) {
+    .about__title span + span {
+      padding-left: var(--heading-indent);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .about__quote {
+      column-gap: normal;
+    }
+
+    .about__quote-text blockquote {
+      text-align: start;
+    }
+
+    .about__photos {
+      display: block;
+    }
+
+    .about {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--grid-fluid);
+      margin-top: var(--section-gap);
+      padding: calc(var(--space-2xl) + var(--space-m)) var(--page-padding) 0;
+      color: var(--color-brand);
+    }
+
+    .about__title {
+      grid-area: 1 / 1 / 2 / 8;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: subgrid;
+      align-content: start;
+      font-family: var(--h2-font);
+      font-weight: var(--h2-weight);
+      font-size: var(--h2-size);
+      line-height: var(--h2-line);
+      letter-spacing: var(--h2-tracking);
+      font-feature-settings: 'calt' 0;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--color-dark);
+    }
+
+    .about__title span {
+      grid-column: 1 / -1;
+    }
+
+    .about__title span + span {
+      grid-column: 3 / -1;
+    }
+
+    .about__text {
+      grid-area: 2 / 3 / 3 / 6;
+      display: grid;
+      grid-template-columns: subgrid;
+      align-items: start;
+      margin-top: var(--space-2xl);
+    }
+
+    .about__text p:nth-child(1) { grid-column: 1; }
+    .about__text p:nth-child(2) { grid-column: 3; }
+
+    .about__quote {
+      grid-area: 3 / 1 / 4 / 6;
+      display: grid;
+      grid-template-columns: subgrid;
+      align-items: start;
+      margin-top: calc(var(--space-2xl) * 2);
+    }
+
+    .about__avatar {
+      grid-column: 1 / 3;
+      justify-self: end;
+      width: var(--avatar-size);
+      height: var(--avatar-size);
+      margin-right: var(--space-2xl);
+      border-radius: 50%;
+    }
+
+    .about__quote-text {
+      grid-column: 3 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .about__quote-text blockquote {
+      font-family: var(--quote-font);
+      font-weight: var(--quote-weight);
+      font-size: var(--quote-size);
+      line-height: var(--quote-line);
+      font-feature-settings: 'calt' 0;
+      /* висяча лапка « */
+      text-indent: -0.45em;
+    }
+
+    .about__features {
+      grid-area: 1 / 9 / 3 / 10;
+      justify-self: end;
+      /* ширина блоку в макеті — 321 з 432 останньої колонки */
+      width: calc(321 / 432 * 100%);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-m);
+      margin-top: var(--space-2xl);
+      list-style: none;
+    }
+
+    .about__feature {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+    }
+
+    .about__feature img {
+      width: var(--icon-size-l);
+      height: var(--icon-size-l);
+      flex-shrink: 0;
+    }
+
+    .about__feature-title {
+      font-family: var(--subtitle-font);
+      font-weight: var(--subtitle-weight);
+      font-size: var(--subtitle-size);
+      line-height: var(--subtitle-line);
+      font-feature-settings: 'calt' 0;
+    }
+
+    /* Фото-«полароїди»: центри й кути нахилу з макета (x — частка ширини 1920) */
+    .about__photos {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .about__photo {
+      position: absolute;
+      width: var(--photo-card-width);
+      left: var(--x);
+      top: var(--y);
+    }
+
+    /* Обгортку рухає паралакс (animations.ts), нахил — на самій картці */
+    .about__photo :global(.photo-card) {
+      transform: translate(-50%, -50%) rotate(var(--r));
+    }
+
+    .about__photo:nth-child(1) { --x: 81.79%; --y: 735px; --r: -15deg; }
+    .about__photo:nth-child(2) { --x: 65.64%; --y: 746px; --r: 15deg; }
+    .about__photo:nth-child(3) { --x: 67.7%; --y: 149px; --r: 10deg; }
+    .about__photo:nth-child(4) {
+      --x: 67.67%;
+      --y: 276px;
+      --r: -5deg;
+      width: var(--photo-card-width-s);
+    }
+  }
+</style>

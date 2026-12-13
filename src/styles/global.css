@@ -1,0 +1,166 @@
+@import './fonts.css';
+@import './variables.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Якорі не ховаються під sticky-навбаром */
+  scroll-padding-top: var(--navbar-height);
+}
+
+body {
+  background: var(--flakes) var(--color-light);
+  color: var(--color-dark);
+  font-family: var(--body-font);
+  font-weight: var(--body-weight);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
+  -webkit-font-smoothing: antialiased;
+  /* Текст не виділяється — крім посилань, кнопок і полів форми */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+a,
+button,
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Підкреслення посилань: лінія виїжджає зліва, а при відведенні курсора тікає вправо.
+   --link-line: 0% — лише при наведенні, 100% — видно завжди (при наведенні перемальовується) */
+.link,
+.legal__content a {
+  --link-line: 0%;
+  --link-gap: 0.2em;
+  padding-bottom: var(--link-gap);
+  margin-bottom: calc(-1 * var(--link-gap));
+  background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / var(--link-line) max(1px, 0.055em);
+  transition: background-size 0.3s ease;
+}
+
+.link--on {
+  --link-line: 100%;
+}
+
+@media (hover: hover) {
+  .link:hover,
+  a:hover > .link,
+  .legal__content a:hover {
+    --link-line: 100%;
+    background-position: 0 100%;
+  }
+
+  .link--on:hover,
+  a:hover > .link--on {
+    animation: link-redraw 0.6s ease;
+  }
+}
+
+.link:focus-visible,
+.legal__content a:focus-visible {
+  --link-line: 100%;
+}
+
+@keyframes link-redraw {
+  0% {
+    background-size: 100% max(1px, 0.055em);
+    background-position: 100% 100%;
+  }
+  50% {
+    background-size: 0% max(1px, 0.055em);
+    background-position: 100% 100%;
+  }
+  50.01% {
+    background-size: 0% max(1px, 0.055em);
+    background-position: 0 100%;
+  }
+  100% {
+    background-size: 100% max(1px, 0.055em);
+    background-position: 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .legal__content a {
+    transition: none;
+    animation: none !important;
+  }
+}
+
+/* Анімації появи (scripts/animations.ts): сховано, доки елемент не з'явиться на екрані */
+.js-anim [data-anim]:not(.is-in) {
+  opacity: 0;
+}
+
+/* Ілюстрації, що вимальовуються: чекають на полотно (scripts/illustrations.ts) */
+.js-anim :is([data-draw], [data-live]):not(.is-ready) {
+  opacity: 0;
+}
+
+.illustration {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Паралакс (scripts/drift.ts): translate робить елемент точкою відліку для полотен — хай буде нею одразу */
+:where([data-drift]) {
+  position: relative;
+}
+
+/* Поки STEZHKA «пишеться», замість тексту видно SVG з контурами */
+[data-anim='write'] {
+  position: relative;
+}
+
+.is-writing {
+  -webkit-text-fill-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Noise: анімований GIF-шум поверх усього сайту, не заважає клікам */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background: url('/noise.gif');
+  opacity: var(--noise-opacity);
+}
+
+/* Без анімації — статичне зерно замість GIF */
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}

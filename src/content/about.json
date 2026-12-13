@@ -1,0 +1,23 @@
+{
+  "title": ["We don't sell tours.", "We share home."],
+  "paragraphs": [
+    "STEZHKA started in 2017 with two friends from Ivano-Frankivsk, an old Land Cruiser and a simple idea: show guests the Ukraine we grew up in — not the postcard version. Today we're a team of 14 guides, each from the region they lead.",
+    "Every route is written by hand, tested on our own families first and updated every season. We keep groups small, work with local guesthouses, wineries and craftspeople, and make sure the money you spend stays in the villages you visit."
+  ],
+  "quote": {
+    "text": "«A good journey isn't a list of sights. It's the moment a stranger pours you tea and you stop feeling like a tourist.»",
+    "author": "— Andriy Melnyk, co-founder & lead guide",
+    "avatar": { "src": "about/avatar.png", "alt": "Andriy Melnyk" }
+  },
+  "features": [
+    { "icon": "about/icon-guide.svg", "title": "Born locally", "text": "every guide leads the region they call home." },
+    { "icon": "about/icon-group.svg", "title": "Small groups", "text": "10 people maximum, so nobody is just a number." },
+    { "icon": "about/icon-direction.svg", "title": "Fair travel", "text": "we pay local hosts directly and fairly." }
+  ],
+  "photos": [
+    { "src": "about/photo-1.jpg", "alt": "Carpathian meadow with a wooden hut" },
+    { "src": "about/photo-2.jpg", "alt": "Travellers resting on a mountain slope" },
+    { "src": "about/photo-3.jpg", "alt": "Mountain peaks and autumn forest" },
+    { "src": "about/photo-4.jpg", "alt": "Sheep grazing on a hill at sunset" }
+  ]
+}

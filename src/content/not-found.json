@@ -1,0 +1,6 @@
+{
+  "seo": { "title": "Page not found", "description": "This page does not exist. Go back to the Stezhka home page and choose a journey." },
+  "title": "404",
+  "text": "Seems that you are lost",
+  "button": { "label": "back home", "href": "/" }
+}

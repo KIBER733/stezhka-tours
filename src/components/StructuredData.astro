@@ -1,0 +1,79 @@
+---
+// Розмітка Schema.org для пошуковиків: агенція, сайт, подорожі й питання. Дані — з тих самих файлів, що й секції
+import { getImage } from 'astro:assets';
+import { asset } from '../utils/asset';
+import { canonicalFor, getContent, getLocale } from '../utils/i18n';
+
+const [site, contacts, footer, journeys, faq] = ['site', 'contacts', 'footer', 'journeys', 'faq'].map((name) =>
+  getContent(name, Astro.url)
+);
+const base = Astro.site ?? Astro.url;
+const locale = getLocale(Astro.url);
+const url = canonicalFor(locale, Astro.url, base);
+const organization = { '@id': new URL('/#organization', base).href };
+
+const contact = (prefix: string) => contacts.items.find((item: any) => item.href?.startsWith(prefix))?.value;
+// Адреса в контенті: «вулиця, місто, країна»
+const address = contact('https://maps').split(', ');
+// Посилання на головну сторінку соцмережі (без профілю) не додаємо
+const profiles = footer.social.map((item: any) => item.href).filter((href: string) => new URL(href).pathname !== '/');
+
+const trips = await Promise.all(
+  journeys.items.map(async (item: any, i: number) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'TouristTrip',
+      name: item.title,
+      description: item.description,
+      image: new URL((await getImage({ src: asset(item.image.src), width: 1200, format: 'jpg' })).src, base).href,
+      provider: organization,
+      offers: { '@type': 'Offer', price: item.price.replace(/\D/g, ''), priceCurrency: 'UAH', url: `${url}#journeys` },
+    },
+  }))
+);
+
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TravelAgency',
+      ...organization,
+      name: site.name,
+      description: site.description,
+      url,
+      image: new URL(site.ogImage.src, base).href,
+      telephone: contact('tel:'),
+      email: contact('mailto:'),
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: address.slice(0, -2).join(', '),
+        addressLocality: address.at(-2),
+        addressCountry: 'UA',
+      },
+      openingHours: site.openingHours,
+      ...(profiles.length && { sameAs: profiles }),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${url}#website`,
+      name: site.name,
+      url,
+      inLanguage: locale === 'ua' ? 'uk' : 'en',
+      publisher: organization,
+    },
+    { '@type': 'ItemList', name: journeys.title[0], itemListElement: trips },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: faq.items.map((item: any) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ],
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />

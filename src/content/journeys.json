@@ -1,0 +1,83 @@
+{
+  "title": ["Six journeys", "Each one written by hand"],
+  "description": "Every route is designed by a guide who grew up there. We know which shepherd makes the best bryndza, where the castle looks best at sunset, and which trail stays empty in July.",
+  "labels": {
+    "dates": "Next dates:",
+    "region": "Region:",
+    "duration": "Duration:",
+    "level": "Level:",
+    "prev": "Previous journey",
+    "next": "Next journey",
+    "flip": "Tap the card to flip it and see the details"
+  },
+  "button": ["explore", "journeys"],
+  "decoration": "journeys/bandura.svg",
+  "items": [
+    {
+      "title": "Hutsul Highlands",
+      "dates": "Nov 30 / Dec 14 / Jan 4",
+      "description": "Climb Hoverla, Ukraine's highest peak, sleep in a wooden mountain guesthouse and spend an evening with a Hutsul family in Kryvorivnia — with trembita, banosh and stories older than the trails.",
+      "price": "25 000 ₴",
+      "region": "Ivano-Frankivsk",
+      "duration": "5 days",
+      "level": "Moderate hiking",
+      "benefits": ["Hoverla summit", "Chornohora ridge", "Vorokhta viaducts", "Hutsul folk evening"],
+      "image": { "src": "journeys/hutsul-highlands.jpg", "alt": "Hutsul playing a trembita on a Carpathian meadow" }
+    },
+    {
+      "title": "Podillia Canyons",
+      "dates": "Dec 7 / Jan 11 / Feb 8",
+      "description": "Raft the Dniester Canyon, watch the sun set over the Bakota cliffs and wake up to Kamianets-Podilskyi wrapped in morning fog — a slow road through rock, water and old stone towns.",
+      "price": "22 000 ₴",
+      "region": "Khmelnytskyi",
+      "duration": "4 days",
+      "level": "Easy",
+      "benefits": ["Dniester rafting", "Bakota cliffs", "Kamianets fortress", "Khotyn castle"],
+      "image": { "src": "journeys/podillia-canyons.jpg", "alt": "Dniester river winding between forested canyon slopes" }
+    },
+    {
+      "title": "Zakarpattia Wine Trail",
+      "dates": "Nov 23 / Dec 21 / Jan 18",
+      "description": "Taste Hungarian-style whites in Berehove cellars, soak in thermal waters and walk vineyard hills with winemakers who still press grapes the way their grandparents did.",
+      "price": "27 000 ₴",
+      "region": "Zakarpattia",
+      "duration": "4 days",
+      "level": "Easy",
+      "benefits": ["Family wineries", "Berehove thermal baths", "Mukachevo castle", "Harvest dinner"],
+      "image": { "src": "journeys/zakarpattia-wine-trail.jpg", "alt": "Vineyard rows on the Zakarpattia hills" }
+    },
+    {
+      "title": "Bukovyna Crafts",
+      "dates": "Dec 14 / Feb 1 / Mar 15",
+      "description": "Paint pysanky with a village master, weave on an old loom and share a long table with a Bukovynian family — a journey into the hands that keep traditions alive.",
+      "price": "21 000 ₴",
+      "region": "Chernivtsi",
+      "duration": "4 days",
+      "level": "Easy",
+      "benefits": ["Pysanky workshop", "Chernivtsi University", "Weaving lesson", "Village feast"],
+      "image": { "src": "journeys/bukovyna-crafts.jpg", "alt": "Cross-stitched picture of a village house with a thatched roof" }
+    },
+    {
+      "title": "Volyn Lakes",
+      "dates": "May 10 / Jun 7 / Jul 5",
+      "description": "Paddle across Lake Svitiaz, camp among pine forests and spend quiet evenings by the water — the calmest corner of Ukraine, where summer moves at the speed of a kayak.",
+      "price": "19 000 ₴",
+      "region": "Volyn",
+      "duration": "5 days",
+      "level": "Easy paddling",
+      "benefits": ["Kayaks on Svitiaz", "Shatsk national park", "Forest camping", "Fish soup by the fire"],
+      "image": { "src": "journeys/volyn-lakes.jpg", "alt": "Wooden boat on the shore of a Volyn lake at sunset" }
+    },
+    {
+      "title": "Lviv & Roztochia",
+      "dates": "Dec 1 / Jan 19 / Feb 16",
+      "description": "Wander Lviv rooftops after rain, drink coffee in courtyards tourists never find, then trade the city for the green hills and wooden churches of Roztochia.",
+      "price": "23 000 ₴",
+      "region": "Lviv",
+      "duration": "5 days",
+      "level": "Light walking",
+      "benefits": ["Lviv rooftops", "Hidden courtyards", "Wooden churches", "Roztochia trails"],
+      "image": { "src": "journeys/lviv-roztochia.jpg", "alt": "Sunset over the Roztochia ponds" }
+    }
+  ]
+}

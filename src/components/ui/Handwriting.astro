@@ -1,0 +1,52 @@
+---
+// STEZHKA «від руки»: контури літер Agnets Type, які відкриває маска зі штрихів пера.
+// Лежить точно поверх тексту (рядок 0.8em, ширина = ширина слова); показується лише на час анімації.
+import en from '../../assets/ui/stezhka-handwriting.json';
+import ua from '../../assets/ui/stezhka-handwriting-ua.json';
+
+interface Props {
+  /** Унікальний префікс для id масок */
+  id: string;
+  /** STEZHKA чи СТЕЖКА */
+  text: string;
+}
+const { id, text } = Astro.props;
+const word = text === 'СТЕЖКА' ? ua : en;
+---
+
+<svg class="handwriting" viewBox={`0 ${-word.height} ${word.width} ${word.height}`} preserveAspectRatio="none" aria-hidden="true">
+  {word.letters.map((letter, i) => (
+    <>
+      <mask id={`${id}-${i}`} maskUnits="userSpaceOnUse" x={letter.box[0]} y={letter.box[1]} width={letter.box[2]} height={letter.box[3]}>
+        {letter.strokes.map((s) => <path d={s.d} stroke-width={s.w} pathLength="1" data-stroke={i} />)}
+      </mask>
+      <g mask={`url(#${id}-${i})`} data-letter>
+        <path d={letter.d} transform={`translate(${letter.x} 0) scale(1 -1)`} fill="currentColor" />
+      </g>
+    </>
+  ))}
+</svg>
+
+<style>
+  .handwriting {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    overflow: visible;
+  }
+
+  :global(.is-writing) > .handwriting {
+    display: block;
+  }
+
+  .handwriting [data-stroke] {
+    fill: none;
+    stroke: white;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 2;
+  }
+</style>

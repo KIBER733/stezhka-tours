@@ -1,0 +1,211 @@
+---
+import { Image } from 'astro:assets';
+import { asset } from '../utils/asset';
+import { getContent } from '../utils/i18n';
+
+const how = getContent('how-it-works', Astro.url);
+
+// SVG вставляється в розмітку, щоб кожен слід можна було анімувати окремо
+const Trail = asset(how.images.trail.src) as any;
+---
+
+<section class="how" id="how-it-works">
+  <header class="how__header" data-drift="0.05">
+    <Image class="how__mountains" data-draw="outline" src={asset(how.images.mountains.src)} alt={how.images.mountains.alt} />
+    <h2 class="how__title" data-anim="title">
+      {how.title.map((line) => <span>{line}</span>)}
+    </h2>
+  </header>
+
+  <ol class="how__steps">
+    <li class="how__trail" aria-hidden="true" data-trail>
+      <Trail />
+    </li>
+    {how.steps.map((step) => (
+      <li class="how__step">
+        <span class="how__bubble">{step.number}</span>
+        <h3 class="how__step-title" data-anim="title">{step.title}</h3>
+        <p data-anim="text">{step.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  /* Mobile: кроки стовпчиком (кружечок | назва й текст); гір і стежки немає */
+  .how {
+    padding: var(--space-2xl) var(--page-padding);
+    color: var(--color-light);
+  }
+
+  .how__mountains,
+  .how__trail {
+    display: none;
+  }
+
+  .how__title {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--h2-font);
+    font-weight: var(--h2-weight);
+    font-size: var(--h2-size);
+    line-height: var(--h2-line);
+    letter-spacing: var(--h2-tracking);
+    font-feature-settings: 'calt' 0;
+    text-transform: uppercase;
+  }
+
+  .how__steps {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-m);
+    margin-top: var(--space-m);
+    list-style: none;
+  }
+
+  .how__step {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-s);
+  }
+
+  .how__bubble {
+    grid-row: 1 / 3;
+    align-self: start;
+    min-width: var(--bubble-size);
+    padding: var(--space-xs);
+    border-radius: calc(var(--bubble-size) / 2);
+    background: var(--color-light);
+    color: var(--color-dark);
+    text-align: center;
+  }
+
+  .how__bubble,
+  .how__step-title {
+    font-family: var(--subtitle-font);
+    font-weight: var(--subtitle-weight);
+    font-size: var(--subtitle-size);
+    line-height: var(--subtitle-line);
+    font-feature-settings: 'calt' 0;
+  }
+
+  /* Tablet: другий рядок заголовка зсунутий, як на desktop */
+  @media (min-width: 768px) and (max-width: 1279px) {
+    .how__title span + span {
+      padding-left: var(--heading-indent);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .how__mountains,
+    .how__trail {
+      display: block;
+    }
+
+    .how__bubble {
+      align-self: auto;
+    }
+
+    .how {
+      padding: calc(var(--space-2xl) + var(--space-l)) var(--page-padding) var(--space-2xl);
+      color: var(--color-light);
+    }
+
+    .how__header {
+      display: grid;
+      grid-template-columns: var(--grid-fluid);
+    }
+
+    /* Гори притиснуті до правого краю екрана, ширина пропорційна макету (722 з 1920) */
+    .how__mountains {
+      grid-area: 1 / 1 / 2 / -1;
+      justify-self: end;
+      width: calc(722 / 1920 * 100vw);
+      height: auto;
+      margin-right: calc(-1 * var(--page-padding));
+    }
+
+    .how__title {
+      grid-area: 1 / 1 / 2 / 8;
+      align-self: end;
+      position: relative;
+      display: grid;
+      grid-template-columns: subgrid;
+      font-family: var(--h2-font);
+      font-weight: var(--h2-weight);
+      font-size: var(--h2-size);
+      line-height: var(--h2-line);
+      letter-spacing: var(--h2-tracking);
+      font-feature-settings: 'calt' 0;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .how__title span {
+      grid-column: 1 / -1;
+    }
+
+    .how__title span + span {
+      grid-column: 3 / -1;
+    }
+
+    .how__steps {
+      display: grid;
+      grid-template-columns: var(--grid-steps);
+      margin-top: var(--space-2xl);
+      list-style: none;
+    }
+
+    /* Стежка з'єднує центри кружечків першого й останнього кроку */
+    .how__trail {
+      grid-area: 1 / 1 / 2 / 7;
+      position: relative;
+      width: 100%;
+      height: var(--space-2xl);
+      margin: calc(var(--bubble-size) / 2) 0 0 calc(var(--bubble-size) / 2);
+    }
+
+    /* Розмір SVG з Figma більший за саму лінію — зсув як у макеті */
+    .how__trail :global(svg) {
+      position: absolute;
+      top: -27.28%;
+      left: -0.83%;
+      width: 101.65%;
+      height: 133.81%;
+      max-width: none;
+    }
+
+    .how__step {
+      position: relative;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    .how__step:nth-child(2) { grid-column: 1; margin-top: var(--space-2xl); }
+    .how__step:nth-child(3) { grid-column: 3; }
+    .how__step:nth-child(4) { grid-column: 5; margin-top: var(--space-2xl); }
+    .how__step:nth-child(5) { grid-column: 7; }
+
+    .how__bubble {
+      min-width: var(--bubble-size);
+      padding: var(--space-xs);
+      border-radius: calc(var(--bubble-size) / 2);
+      background: var(--color-light);
+      color: var(--color-dark);
+      text-align: center;
+    }
+
+    .how__bubble,
+    .how__step-title {
+      font-family: var(--subtitle-font);
+      font-weight: var(--subtitle-weight);
+      font-size: var(--subtitle-size);
+      line-height: var(--subtitle-line);
+      font-feature-settings: 'calt' 0;
+    }
+  }
+</style>

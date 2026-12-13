@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/navbar.astro';
+import Footer from '../components/footer.astro';
+import Legal from '../components/legal.astro';
+import * as en from '../content/privacy-policy.md';
+import * as ua from '../content/ua/privacy-policy.md';
+import { getContent, getLocale } from '../utils/i18n';
+
+const { Content, frontmatter } = getLocale(Astro.url) === 'ua' ? ua : en;
+const { name } = getContent('site', Astro.url);
+---
+
+<Layout title={`${frontmatter.title} — ${name}`} description={frontmatter.description}>
+  <Navbar />
+  <main>
+    <Legal title={frontmatter.title} updated={frontmatter.updated}>
+      <Content />
+    </Legal>
+  </main>
+  <Footer />
+</Layout>

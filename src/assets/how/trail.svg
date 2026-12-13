@@ -1,0 +1,46 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1504.45" height="137.154" viewBox="0 0 1504.45 137.154" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Vector 1">
+<mask id="stroke1_0_512" fill="white">
+<use xlink:href="#stroke0_0_512" transform="translate(-1.31128 121.185) scale(0.769221) rotate(-12.4422)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(42.3776 104.982) scale(0.769221) rotate(-12.4422)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(89.5263 104.461) scale(0.769221) rotate(-12.4422)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(132.319 84.1941) scale(0.769221) rotate(-12.4422)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(181.377 92.3284) scale(0.769221) rotate(-12.4422)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(226.335 81.8783) scale(0.769221) rotate(-12.4422)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(268.71 59.7208) scale(0.769221) rotate(-12.4422)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(315.876 59.2766) scale(0.769221) rotate(-12.4422)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(357.564 34.0058) scale(0.769221) rotate(-12.4422)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(407.993 48.3499) scale(0.769221) rotate(-12.4422)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(445.261 3.04654) scale(0.769221) rotate(-12.4422)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(497.308 28.7906) scale(0.769221)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(543.462 25.9753) scale(0.769221)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(589.615 31.8069) scale(0.769221)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(635.769 11.4888) scale(0.769221)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(681.923 12.0287) scale(0.769221)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(730.662 23.8424) scale(0.769221) rotate(27.4882)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(771.571 45.2123) scale(0.769221) rotate(27.4882)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(807.606 75.9475) scale(0.769221) rotate(27.4882)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(852.346 89.9543) scale(0.769221) rotate(27.4882)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(894.627 108.686) scale(0.769221) rotate(27.4882)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(929.838 107.364) scale(0.769221) rotate(-10.1368)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(977.093 109.431) scale(0.769221) rotate(-10.1368)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(1019.88 86.4977) scale(0.769221) rotate(-10.1368)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(1065.51 79.462) scale(0.769221) rotate(-10.1368)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(1116.59 102.958) scale(0.769221) rotate(-10.1368)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(1161.17 90.0708) scale(0.769221) rotate(-10.1368)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(1205.83 77.6163) scale(0.769221) rotate(-10.1368)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(1248.46 53.7906) scale(0.769221) rotate(-10.1368)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(1295.14 52.6736) scale(0.769221) rotate(-10.1368)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(1343.48 60.8091) scale(0.769221) rotate(-10.1368)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(1386.08 36.7943) scale(0.769221) rotate(-10.1368)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(1430.3 21.9294) scale(0.769221) rotate(-10.1368)"/>
+<use xlink:href="#stroke0_0_512" transform="translate(1478.83 31.1143) scale(0.769221) rotate(-10.1368)"/>
+</mask>
+<rect x="4.05919e-07" y="-5.60175e-07" width="1504.45" height="137.154" fill="#FAF5EC" mask="url(#stroke1_0_512)"/>
+</g>
+<defs>
+<g id="stroke0_0_512">
+<path d="M16.0781 15.8734C16.9824 14.6204 19.5046 14.9776 21.8682 15.345C23.8262 15.6494 25.8064 16.3589 27.292 17.2913C29.6671 18.7789 30.0706 20.3216 29.9912 21.3548C29.8992 22.5584 29.3271 23.6254 28.3379 24.4378C26.6578 25.8175 23.9869 26.3065 20.8184 25.8128C18.6684 25.4784 16.2709 24.7213 15.2666 23.8382C14.2625 22.9552 14.4889 21.6426 14.6064 20.8382C14.7239 20.0339 14.8708 19.272 15.1045 18.2864C15.3888 17.0875 15.5677 16.58 16.0781 15.8734ZM6.00098 17.6634C6.0012 14.5162 9.72212 13.5108 12.832 14.2113C13.7793 14.4249 14.096 14.8865 13.9775 15.4613L12.5732 22.2679C12.445 22.8912 12.0524 23.1028 11.2246 22.9554C9.39825 22.6308 6.00109 20.6439 6.00098 17.6634ZM5.22461 3.04524C6.05252 2.8972 6.44508 3.10819 6.57324 3.73176L7.97656 10.5374C8.09526 11.1124 7.77935 11.5737 6.83203 11.7874C3.72206 12.4885 0.000121165 11.4836 0 8.33625C0.00018958 5.35588 3.39826 3.36982 5.22461 3.04524ZM14.8184 0.18684C17.987 -0.30565 20.6578 0.18321 22.3379 1.56184C23.3273 2.37437 23.9009 3.44079 23.9922 4.64582C24.0715 5.67773 23.6669 7.21963 21.292 8.70832C19.8039 9.64066 17.827 10.3503 15.8691 10.6546C13.5054 11.0221 10.9825 11.3804 10.0781 10.1273C9.56754 9.42043 9.39108 8.91253 9.10547 7.71321C8.87113 6.7271 8.72456 5.9609 8.60645 5.15852C8.48895 4.3567 8.27068 3.03667 9.2666 2.15852C10.2628 1.28042 12.6684 0.520635 14.8184 0.18684Z"/>
+</g>
+</defs>
+</svg>

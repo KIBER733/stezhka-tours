@@ -1,0 +1,8 @@
+{
+  "name": "Stezhka",
+  "title": "Stezhka — Small-Group Carpathian Tours with Local Guides",
+  "description": "Authored journeys through the Carpathians, Podillia and Zakarpattia — led by the people who were born there. Groups of up to 10, slow pace, real places.",
+  "favicon": "/favicon.png",
+  "ogImage": { "src": "/og-image.jpg", "width": 1200, "height": 630, "alt": "STEZHKA — Carpathian landscape" },
+  "openingHours": "Mo-Sa 09:00-19:00"
+}

@@ -1,0 +1,176 @@
+---
+// Dropdown з UI-kit: Default / Hover (темніша стрілка) / Open (стрілка вгору) / список опцій,
+// активна опція — заливка brand. Значення йде у форму через приховане поле.
+import { asset } from '../../utils/asset';
+
+interface Props {
+  name: string;
+  placeholder: string;
+  options: string[];
+}
+const { name, placeholder, options } = Astro.props;
+const id = `dropdown-${name}`;
+const chevron = asset('ui/icon-chevron-down.svg');
+---
+
+<div class="dropdown" data-dropdown>
+  <input type="hidden" name={name} value="" />
+  <button
+    class="dropdown__toggle"
+    type="button"
+    aria-haspopup="listbox"
+    aria-expanded="false"
+    aria-controls={id}
+  >
+    <span class="dropdown__label is-placeholder" data-placeholder={placeholder}>{placeholder}</span>
+    <span class="dropdown__icon" style={`--icon: url(${chevron.src})`}></span>
+  </button>
+  <ul class="dropdown__list" id={id} role="listbox" aria-label={placeholder} hidden>
+    {options.map((option) => (
+      <li class="dropdown__option" role="option" aria-selected="false" tabindex="-1" data-value={option}>
+        {option}
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dropdown]').forEach((root) => {
+    const input = root.querySelector<HTMLInputElement>('input[type="hidden"]')!;
+    const toggle = root.querySelector<HTMLButtonElement>('.dropdown__toggle')!;
+    const label = root.querySelector<HTMLElement>('.dropdown__label')!;
+    const list = root.querySelector<HTMLElement>('.dropdown__list')!;
+    const options = [...root.querySelectorAll<HTMLElement>('[role="option"]')];
+
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+    const open = (focusIndex?: number) => {
+      toggle.setAttribute('aria-expanded', 'true');
+      list.hidden = false;
+      if (focusIndex !== undefined) {
+        const selected = options.findIndex((o) => o.getAttribute('aria-selected') === 'true');
+        options[selected >= 0 ? selected : focusIndex]?.focus();
+      }
+    };
+
+    const close = (returnFocus = false) => {
+      toggle.setAttribute('aria-expanded', 'false');
+      list.hidden = true;
+      if (returnFocus) toggle.focus();
+    };
+
+    const select = (option: HTMLElement | null) => {
+      options.forEach((o) => o.setAttribute('aria-selected', String(o === option)));
+      input.value = option?.dataset.value ?? '';
+      label.textContent = option ? option.textContent!.trim() : label.dataset.placeholder!;
+      label.classList.toggle('is-placeholder', !option);
+    };
+
+    toggle.addEventListener('click', () => (isOpen() ? close() : open()));
+    toggle.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        open(e.key === 'ArrowDown' ? 0 : options.length - 1);
+      }
+    });
+
+    options.forEach((option, i) => {
+      option.addEventListener('click', () => {
+        select(option);
+        close(true);
+      });
+      option.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') options[Math.min(i + 1, options.length - 1)].focus();
+        else if (e.key === 'ArrowUp') options[Math.max(i - 1, 0)].focus();
+        else if (e.key === 'Enter' || e.key === ' ') {
+          select(option);
+          close(true);
+        } else if (e.key === 'Escape') close(true);
+        else if (e.key === 'Tab') close();
+        else return;
+        e.preventDefault();
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (isOpen() && !root.contains(e.target as Node)) close();
+    });
+
+    // Скидання форми повертає плейсхолдер
+    input.form?.addEventListener('reset', () => select(null));
+  });
+</script>
+
+<style>
+  .dropdown {
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+  }
+
+  .dropdown:hover,
+  .dropdown:focus-within,
+  .dropdown:has(.dropdown__label:not(.is-placeholder)) {
+    opacity: 1;
+  }
+
+  .dropdown__toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    width: 100%;
+    padding-bottom: var(--space-s);
+    border-bottom: var(--border-thin) solid var(--color-brand);
+    color: var(--color-brand);
+    text-align: left;
+  }
+
+  .dropdown__label {
+    flex: 1 0 0;
+    min-width: 0;
+    color: var(--color-dark);
+  }
+
+  .dropdown__label.is-placeholder {
+    opacity: 0.5;
+  }
+
+  /* Стрілка з Figma як маска: колір — currentColor */
+  .dropdown__icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    flex-shrink: 0;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+    transition: transform 0.3s ease;
+  }
+
+  .dropdown__toggle:hover {
+    color: var(--color-dark);
+  }
+
+  .dropdown__toggle[aria-expanded='true'] {
+    color: var(--color-brand);
+  }
+
+  .dropdown__toggle[aria-expanded='true'] .dropdown__icon {
+    transform: rotate(180deg);
+  }
+
+  .dropdown__list {
+    list-style: none;
+  }
+
+  .dropdown__option {
+    padding: var(--space-xs);
+    color: var(--color-dark);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .dropdown__option:hover,
+  .dropdown__option:focus-visible,
+  .dropdown__option[aria-selected='true'] {
+    background: var(--color-brand);
+    color: var(--color-light);
+  }
+</style>

@@ -1,0 +1,27 @@
+@font-face {
+  font-family: 'LevType Hryvnia';
+  src: url('/fonts/LevTypeHryvniaVF-VF.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NAMU Pro';
+  src: url('/fonts/NAMU-Pro.otf') format('opentype');
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Agnets Type';
+  src: url('/fonts/AgnetsType-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NAMU 1960';
+  src: url('/fonts/NAMU-1960.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}

@@ -1,0 +1,109 @@
+---
+// Коричнева «паперова» текстура з Figma (Texture, PNG 2x) під кількома секціями.
+// Рвані краї — через border-image: краї не розтягуються, як би не змінювалась висота.
+import texture from '../../assets/ui/texture.png';
+
+interface Props {
+  /** Без відступу зверху — текстура прилягає до попереднього блоку (футер) */
+  flush?: boolean;
+  /** Без рваного краю знизу — суцільна заливка до кінця блоку (футер) */
+  flatBottom?: boolean;
+}
+const { flush = false, flatBottom = false } = Astro.props;
+---
+
+<div class:list={['texture-bg', { 'texture-bg--flush': flush, 'texture-bg--flat-bottom': flatBottom }]} style={`--texture: url(${texture.src})`}>
+  <!-- Поява й розчинення плямами: scripts/texture-dissolve.ts -->
+  <canvas class="texture-bg__dissolve texture-bg__dissolve--top" data-dissolve="top" aria-hidden="true"></canvas>
+  {!flatBottom && <canvas class="texture-bg__dissolve texture-bg__dissolve--bottom" data-dissolve="bottom" aria-hidden="true"></canvas>}
+  <slot />
+</div>
+
+<style>
+  /* Mobile: рвані краї вдвічі менші, ніж на desktop */
+  .texture-bg {
+    --texture-edge: 150px; /* висота зони верхнього рваного краю всередині блоку */
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    /* section-gap рахуємо від найвищої точки рваного краю:
+       вона вище блоку на outset мінус прозоре поле PNG */
+    margin-top: calc(var(--section-gap) + 31px);
+  }
+
+  .texture-bg--flush {
+    margin-top: 0;
+  }
+
+  .texture-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 0 solid transparent;
+    /* Зрізи в пікселях PNG (2x): верх, боки, низ — рвані краї; центр — заливка */
+    border-image-source: var(--texture);
+    border-image-slice: 440 180 480 180 fill;
+    border-image-width: 110px 45px 120px 45px;
+    /* Вихід за межі блоку, як у макеті */
+    border-image-outset: 46px 45px 47px 45px;
+    border-image-repeat: stretch round;
+  }
+
+  .texture-bg__dissolve {
+    position: absolute;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    color: var(--color-light); /* колір сторінки для шейдера */
+    pointer-events: none;
+  }
+
+  /* Разом із рваним краєм, що виходить за блок */
+  .texture-bg__dissolve--top {
+    top: calc(-1 * var(--space-2xl));
+  }
+
+  .texture-bg__dissolve--bottom {
+    bottom: calc(-1 * var(--space-2xl));
+  }
+
+  /* Flakes поверх коричневої заливки, під контентом */
+  .texture-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--flakes);
+  }
+
+  /* Без рваного краю знизу: текстура не виходить за низ блоку,
+     а під нею — суцільна заливка brand (нижче зони верхнього рваного краю) */
+  .texture-bg--flat-bottom {
+    background: linear-gradient(to bottom, transparent var(--texture-edge), var(--color-brand) var(--texture-edge));
+  }
+
+  .texture-bg--flat-bottom::before {
+    border-image-outset: 46px 45px 0 45px;
+  }
+
+  @media (min-width: 1280px) {
+    .texture-bg {
+      --texture-edge: 300px;
+      margin-top: calc(var(--section-gap) + 62px);
+    }
+
+    .texture-bg--flush {
+      margin-top: 0;
+    }
+
+    .texture-bg::before {
+      border-image-width: 220px 90px 240px 90px;
+      border-image-outset: 92px 90px 93px 90px;
+    }
+
+    .texture-bg--flat-bottom::before {
+      border-image-outset: 92px 90px 0 90px;
+    }
+  }
+</style>

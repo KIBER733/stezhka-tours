@@ -1,0 +1,15 @@
+{
+  "title": ["Moments", "from the road"],
+  "photos": [
+    { "src": "gallery/photo-01.png", "caption": "Banosh cooked\nover an open fire", "alt": "Banosh with bryndza and cracklings" },
+    { "src": "gallery/photo-02.png", "caption": "Sunset over\nthe Bakota cliffs", "alt": "Sunset over the Bakota bay" },
+    { "src": "gallery/photo-03.png", "caption": "Kamianets-Podilskyi\nin morning fog", "alt": "Kamianets-Podilskyi castle in fog" },
+    { "src": "gallery/photo-04.png", "caption": "Harvest day at\na Berehove winery", "alt": "Grape harvest in a vineyard" },
+    { "src": "gallery/photo-05.png", "caption": "Painting pysanky\nin a Bukovynian village", "alt": "Painted Easter eggs" },
+    { "src": "gallery/photo-06.png", "caption": "Hutsul trembita\nat dusk", "alt": "Hutsuls playing trembitas" },
+    { "src": "gallery/photo-07.png", "caption": "Kayaks on\nLake Svitiaz", "alt": "Lake Svitiaz from above" },
+    { "src": "gallery/photo-08.png", "caption": "Sunrise on Hoverla, 2,061 m", "alt": "Sunrise on Hoverla" },
+    { "src": "gallery/photo-09.png", "caption": "Rafting the\nDniester Canyon", "alt": "Rafting on the Dniester" },
+    { "src": "gallery/photo-10.png", "caption": "Lviv rooftops\nafter rain", "alt": "Lviv rooftops" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "STEZHKA",
+  "navigationTitle": "Navigation",
+  "socialTitle": "social",
+  "social": [
+    { "label": "Instagram", "href": "https://www.instagram.com/" },
+    { "label": "YouTube", "href": "https://www.youtube.com/" },
+    { "label": "Facebook", "href": "https://www.facebook.com/" },
+    { "label": "Telegram", "href": "https://t.me/" }
+  ],
+  "copyright": "© 2026 STEZHKA. All rights reserved.",
+  "legal": { "label": "Privacy Policy", "href": "/privacy-policy" },
+  "credit": "Designed by NXFFUX STUDIO"
+}

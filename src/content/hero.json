@@ -1,0 +1,19 @@
+{
+  "title": "STEZHKA",
+  "subtitle": "carpathians, the way locals keep it to themselves",
+  "description": "Authored journeys through the Carpathians, Podillia and Zakarpattia — led by the people who were born there. Groups of up to 10, slow pace, real places.",
+  "film": {
+    "label": "Watch the film",
+    "href": "#",
+    "icon": "hero/play.svg"
+  },
+  "button": {
+    "label": ["explore", "journeys"],
+    "href": "#journeys"
+  },
+  "images": {
+    "flag": { "src": "hero/flag.svg", "alt": "" },
+    "landscape": { "src": "hero/landscape.svg", "alt": "" },
+    "landscapeMobile": { "src": "hero/landscape-mobile.svg", "alt": "" }
+  }
+}

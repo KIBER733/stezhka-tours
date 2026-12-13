@@ -1,0 +1,39 @@
+{
+  "title": ["questions", "before road"],
+  "description": "Everything you'd want to know before packing your bag — safety, routes, prices and the little details in between. Didn't find your answer? Write to us, and a real guide will reply within 24 hours.",
+  "image": { "src": "faq/hedgehog.svg", "alt": "" },
+  "items": [
+    {
+      "question": "Is it safe to travel to Western Ukraine right now?",
+      "answer": "Our routes run only through regions far from the front line, and we follow official advisories every day. Every guide is trained in first aid, knows the nearest shelters on the route, and we change plans without hesitation if the situation requires it."
+    },
+    {
+      "question": "Do I need to speak Ukrainian?",
+      "answer": "Not at all. All our guides speak English, and they'll translate every conversation with hosts, winemakers and craftspeople. Learning a few words like «dyakuyu» (thank you) will win you a lot of smiles, though."
+    },
+    {
+      "question": "How fit do I need to be?",
+      "answer": "Each journey has a level in its card. Easy routes suit anyone who can walk a few hours a day; moderate hikes like Hoverla mean 5–7 hours on trails with climbs. If you're unsure, tell us about yourself and we'll suggest the right route."
+    },
+    {
+      "question": "How do I get to Ukraine?",
+      "answer": "Most guests fly to Kraków, Rzeszów or Budapest and continue by night train or our transfer. We'll help you plan the connection and meet you at the station in Lviv, Ivano-Frankivsk or Uzhhorod."
+    },
+    {
+      "question": "What's included in the price?",
+      "answer": "Accommodation, all transfers during the journey, most meals, entrance tickets, permits and a local guide from start to finish. Flights, travel insurance and personal expenses are not included."
+    },
+    {
+      "question": "What is your cancellation policy?",
+      "answer": "Cancel up to 30 days before departure for a full refund. Between 30 and 14 days we refund 50%, or you can move your booking to another date for free. If we have to cancel for safety reasons, you always get your money back."
+    },
+    {
+      "question": "How big are the groups?",
+      "answer": "Never more than 10 people, usually 6–8. Small groups let us stay in family guesthouses, stop wherever the view asks us to, and make sure everyone is heard."
+    },
+    {
+      "question": "Can you create a private or corporate trip?",
+      "answer": "Yes. We design private journeys for families, friends and teams — any of our routes or a new one written around your dates, pace and interests. Write to us and a guide will get back to you within 24 hours."
+    }
+  ]
+}

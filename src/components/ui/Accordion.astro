@@ -1,0 +1,109 @@
+---
+// Accordeon з UI-kit: Default — іконка «плюс», Expanded — «хрестик» і текст відповіді.
+import { Image } from 'astro:assets';
+import { asset } from '../../utils/asset';
+
+interface Props {
+  id: string;
+  question: string;
+  answer: string;
+}
+const { id, question, answer } = Astro.props;
+---
+
+<div class="accordion" data-accordion>
+  <h3>
+    <button class="accordion__toggle" type="button" aria-expanded="false" aria-controls={id}>
+      <span class="accordion__question" data-anim="text">{question}</span>
+      <Image class="accordion__icon accordion__icon--plus" src={asset('ui/icon-plus.svg')} alt="" />
+      <Image class="accordion__icon accordion__icon--close" src={asset('ui/icon-close.svg')} alt="" />
+    </button>
+  </h3>
+  <div class="accordion__panel" id={id} role="region">
+    <div class="accordion__panel-inner">
+      <p class="accordion__answer">{answer}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-accordion]').forEach((item) => {
+    const toggle = item.querySelector<HTMLButtonElement>('.accordion__toggle');
+    toggle?.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+    });
+  });
+</script>
+
+<style>
+  .accordion {
+    padding-block: var(--space-s);
+    border-bottom: var(--border-thin) solid currentColor;
+  }
+
+  .accordion__toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    width: 100%;
+    text-align: left;
+  }
+
+  .accordion__question {
+    flex: 1 0 0;
+    min-width: 0;
+    font-family: var(--button-font);
+    font-weight: var(--button-weight);
+    font-size: var(--button-size);
+    line-height: var(--button-line);
+    letter-spacing: var(--button-tracking);
+  }
+
+  .accordion__icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    flex-shrink: 0;
+  }
+
+  .accordion__icon--close,
+  [aria-expanded='true'] .accordion__icon--plus {
+    display: none;
+  }
+
+  [aria-expanded='true'] .accordion__icon--close {
+    display: block;
+  }
+
+  /* Плавне розкриття: 0fr → 1fr */
+  .accordion__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease;
+  }
+
+  .accordion:has([aria-expanded='true']) .accordion__panel {
+    grid-template-rows: 1fr;
+  }
+
+  .accordion__panel-inner {
+    overflow: hidden;
+  }
+
+  .accordion__answer {
+    padding-top: var(--space-xs);
+    text-align: justify;
+  }
+
+  @media (min-width: 1280px) {
+    .accordion {
+      padding-block: var(--space-m);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .accordion__panel {
+      transition: none;
+    }
+  }
+</style>

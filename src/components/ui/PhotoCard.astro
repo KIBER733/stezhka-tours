@@ -1,0 +1,44 @@
+---
+// Card з UI-kit: «полароїд» — фото 4:3 у світлій рамці з тінню, опційний підпис.
+import { Image } from 'astro:assets';
+import { asset } from '../../utils/asset';
+
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  class?: string;
+  style?: string;
+}
+const { src, alt, caption, class: className, style } = Astro.props;
+---
+
+<figure class:list={['photo-card', className]} style={style}>
+  <Image src={asset(src)} alt={alt} widths={[320, 640]} sizes="320px" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .photo-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+    border: var(--border) solid var(--color-brand);
+    background: var(--color-light);
+    box-shadow: var(--shadow-brand);
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .photo-card figcaption {
+    color: var(--color-dark);
+    text-align: center;
+    white-space: pre-line;
+  }
+</style>

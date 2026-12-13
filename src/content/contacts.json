@@ -1,0 +1,27 @@
+{
+  "title": ["Your stezhka starts", "with one message"],
+  "items": [
+    { "value": "+380 67 123 45 67", "label": "Phone | WhatsApp | Telegram", "href": "tel:+380671234567" },
+    { "value": "hello@stezhka-tours.ua", "label": "Email", "href": "mailto:hello@stezhka-tours.ua" },
+    { "value": "12 Nezalezhnosti St, Ivano-Frankivsk, Ukraine", "label": "Address", "href": "https://maps.google.com/?q=12+Nezalezhnosti+St,+Ivano-Frankivsk,+Ukraine" },
+    { "value": "Mon–Sat, 09:00AM – 07:00PM\n(Kyiv time)", "label": "Working hours" }
+  ],
+  "form": {
+    "title": "Fill the form",
+    "description": "Tell us when you'd like to travel and what you're dreaming about. A real person — usually your future guide — will reply within 24 hours.",
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "journey": "- Select variant -",
+      "message": "Message..."
+    },
+    "submit": "send request",
+    "success": {
+      "title": "Success",
+      "text": "Our manager will contact you soon. Have a great time being!",
+      "button": "ok"
+    }
+  },
+  "image": { "src": "contacts/trees.svg", "alt": "" },
+  "imageMobile": { "src": "contacts/trees-mobile.svg", "alt": "" }
+}
