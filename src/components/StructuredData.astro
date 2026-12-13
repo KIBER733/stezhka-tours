@@ -2,7 +2,7 @@
 // Розмітка Schema.org для пошуковиків: агенція, сайт, подорожі й питання. Дані — з тих самих файлів, що й секції
 import { getImage } from 'astro:assets';
 import { asset } from '../utils/asset';
-import { canonicalFor, getContent, getLocale } from '../utils/i18n';
+import { canonicalFor, getContent, getLocale, withBase } from '../utils/i18n';
 
 const [site, contacts, footer, journeys, faq] = ['site', 'contacts', 'footer', 'journeys', 'faq'].map((name) =>
   getContent(name, Astro.url)
@@ -10,7 +10,7 @@ const [site, contacts, footer, journeys, faq] = ['site', 'contacts', 'footer', '
 const base = Astro.site ?? Astro.url;
 const locale = getLocale(Astro.url);
 const url = canonicalFor(locale, Astro.url, base);
-const organization = { '@id': new URL('/#organization', base).href };
+const organization = { '@id': new URL(withBase('/#organization'), base).href };
 
 const contact = (prefix: string) => contacts.items.find((item: any) => item.href?.startsWith(prefix))?.value;
 // Адреса в контенті: «вулиця, місто, країна»
@@ -42,7 +42,7 @@ const data = {
       name: site.name,
       description: site.description,
       url,
-      image: new URL(site.ogImage.src, base).href,
+      image: new URL(withBase(site.ogImage.src), base).href,
       telephone: contact('tel:'),
       email: contact('mailto:'),
       address: {

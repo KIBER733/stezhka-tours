@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/navbar.astro';
 import NotFound from '../components/not-found.astro';
-import { getContent } from '../utils/i18n';
+import { getContent, withBase } from '../utils/i18n';
 
 const content = getContent('not-found', Astro.url);
 const { name } = getContent('site', Astro.url);
@@ -10,8 +10,8 @@ const { name } = getContent('site', Astro.url);
 
 <Layout title={`${content.seo.title} — ${name}`} description={content.seo.description} noindex>
   <!-- Хостинг віддає одну сторінку 404 на весь сайт: з /ua переходимо на українську -->
-  <script is:inline>
-    if (document.documentElement.lang !== 'uk' && /^\/ua(\/|$)/.test(location.pathname)) location.replace('/ua/404');
+  <script is:inline define:vars={{ ua: withBase('/ua/') }}>
+    if (document.documentElement.lang !== 'uk' && location.pathname.startsWith(ua)) location.replace(`${ua}404`);
   </script>
   <Navbar />
   <main>
