@@ -6,5 +6,6 @@ export default defineConfig({
   // GitHub Pages: https://kiber733.github.io/stezhka-tours/
   // Для власного домену: site — 'https://stezhka-tours.ua', рядок base прибрати
   site: 'https://kiber733.github.io',
-  base: '/stezhka-tours',
+  // Локально (npm run dev) сайт живе в корені: дев-сервер не додає base до шрифтів і текстур у CSS
+  base: process.argv.includes('dev') ? '/' : '/stezhka-tours',
 });
