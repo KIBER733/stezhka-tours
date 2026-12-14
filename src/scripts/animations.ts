@@ -1,5 +1,6 @@
 // Анімації сайту. Елементи з [data-anim] сховані (global.css) і програються один раз, коли з'являються на екрані:
-// title — хвиля по літерах, text — поява з блюром, count — лічильник, write — напис від руки.
+// title — хвиля по літерах, text — поява з блюром, count — лічильник, write — напис від руки,
+// fade — плавна поява цілого блоку.
 import { gsap, ScrollTrigger, SplitText } from './gsap';
 import { initGalleryOrbit } from './gallery-orbit';
 import { initDrift } from './drift';
@@ -66,6 +67,11 @@ function text(el: HTMLElement) {
     stagger: { amount: Math.min(units.length * (long ? 0.04 : 0.018), 1.6) },
     onComplete: () => split.revert(),
   });
+}
+
+/** Блок цілком: прозорість від 0 до 100% */
+function fade(el: HTMLElement) {
+  gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 1.2, ease: 'power1.inOut', clearProps: 'opacity' });
 }
 
 /** «4.95», «2k+»: рахуємо лише число, решта тексту лишається на місці */
@@ -182,7 +188,7 @@ function initTrail() {
   });
 }
 
-const play: Record<string, (el: HTMLElement) => void> = { title, text, count, write };
+const play: Record<string, (el: HTMLElement) => void> = { title, text, fade, count, write };
 
 export function initAnimations() {
   const root = document.documentElement;
