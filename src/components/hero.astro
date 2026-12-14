@@ -23,9 +23,9 @@ const hero = getContent('hero', Astro.url);
 
   <div class="hero__aside">
     <p class="hero__description" data-anim="text">{hero.description}</p>
-    <a class="hero__film" href={hero.film.href}>
+    <a class="hero__film" href={hero.film.href} target="_blank" rel="noopener noreferrer">
       <Image src={asset(hero.film.icon)} alt="" />
-      <span class="link link--on">{hero.film.label}</span>
+      <span class="link">{hero.film.label}</span>
     </a>
     <PrimaryButton href={hero.button.href} label={hero.button.label} />
   </div>
@@ -114,8 +114,25 @@ const hero = getContent('hero', Astro.url);
   }
 
   .hero__film img {
-    width: var(--icon-size);
-    height: var(--icon-size);
+    width: var(--icon-size-m);
+    height: var(--icon-size-m);
+    transition: scale 0.3s ease;
+  }
+
+  @media (hover: hover) {
+    .hero__film:hover img {
+      scale: 1.15;
+    }
+  }
+
+  .hero__film:focus-visible img {
+    scale: 1.15;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__film img {
+      transition: none;
+    }
   }
 
   .hero__aside > :global(.primary-button) {
@@ -178,11 +195,6 @@ const hero = getContent('hero', Astro.url);
 
     .hero__film {
       align-self: auto;
-    }
-
-    .hero__film img {
-      width: auto;
-      height: auto;
     }
 
     .hero {
@@ -264,5 +276,18 @@ const hero = getContent('hero', Astro.url);
 <script>
   // STEZHKA на всю ширину колонки (до прапора), підзаголовок масштабується разом із ним.
   import { initFitText } from '../scripts/fit-text';
+  import { gsap } from '../scripts/gsap';
   initFitText();
+
+  // Кнопка «explore journeys» плавно веде до карток; з reduced motion — звичайний перехід
+  document.querySelector<HTMLAnchorElement>('.hero .primary-button')?.addEventListener('click', (e) => {
+    const { hash } = e.currentTarget as HTMLAnchorElement;
+    const target = hash && document.querySelector<HTMLElement>(hash);
+    if (!target || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    history.pushState(null, '', hash);
+    // Колесо або дотик під час руху зупиняють його
+    const offsetY = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    gsap.to(window, { scrollTo: { y: target, offsetY, autoKill: true }, duration: 1.4, ease: 'power2.inOut' });
+  });
 </script>

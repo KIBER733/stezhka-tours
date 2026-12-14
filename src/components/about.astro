@@ -218,7 +218,7 @@ const about = getContent('about', Astro.url);
       display: grid;
       grid-template-columns: subgrid;
       align-items: start;
-      margin-top: calc(var(--space-2xl) * 2);
+      margin-top: var(--space-2xl);
     }
 
     .about__avatar {
@@ -298,8 +298,8 @@ const about = getContent('about', Astro.url);
       transform: translate(-50%, -50%) rotate(var(--r));
     }
 
-    .about__photo:nth-child(1) { --x: 81.79%; --y: 735px; --r: -15deg; }
-    .about__photo:nth-child(2) { --x: 65.64%; --y: 746px; --r: 15deg; }
+    .about__photo:nth-child(1) { --x: 81.79%; --y: 731px; --r: -15deg; }
+    .about__photo:nth-child(2) { --x: 65.64%; --y: 732px; --r: 15deg; }
     .about__photo:nth-child(3) { --x: 67.7%; --y: 149px; --r: 10deg; }
     .about__photo:nth-child(4) {
       --x: 67.67%;

@@ -16,7 +16,7 @@ const contacts = getContent('contacts', Astro.url);
     {contacts.items.map((item) => (
       <li class="contacts__item">
         {item.href ? (
-          <a class="link link--on contacts__value contacts__value--link" href={item.href}>{item.value}</a>
+          <a class="link contacts__value contacts__value--link" href={item.href}>{item.value}</a>
         ) : (
           <span class="contacts__value">{item.value}</span>
         )}

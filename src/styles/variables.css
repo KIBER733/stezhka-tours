@@ -68,7 +68,7 @@
   --quote-font: var(--font-heading);
   --quote-weight: 500;
   --quote-size: 18px;
-  --quote-line: 0.9;
+  --quote-line: 1;
 
   /* Body */
   --body-font: var(--font-body);
@@ -143,6 +143,7 @@
   --stack-scale-step: 0.04;
   --button-arrow-size: 60px;
   --icon-size: 24px;
+  --icon-size-m: 40px;
   --bullet-size: 10px;
   --bubble-size: 44px;
   --icon-size-l: 64px;

@@ -1,7 +1,8 @@
 {
+  "title": "СТЕЖКА",
   "navigationTitle": "Навігація",
   "socialTitle": "Соцмережі",
-  "copyright": "© 2026 STEZHKA. Всі права захищено.",
+  "copyright": "© 2026 СТЕЖКА. Всі права захищено.",
   "legal": { "label": "Політика приватності" },
-  "credit": "Дизайн від NXFFUX STUDIO"
+  "credit": { "text": "Дизайн від" }
 }

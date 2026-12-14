@@ -10,5 +10,5 @@
   ],
   "copyright": "© 2026 STEZHKA. All rights reserved.",
   "legal": { "label": "Privacy Policy", "href": "/privacy-policy" },
-  "credit": "Designed by NXFFUX STUDIO"
+  "credit": { "text": "Designed by", "label": "NXFFUX STUDIO", "href": "https://nxffux.framer.website/" }
 }

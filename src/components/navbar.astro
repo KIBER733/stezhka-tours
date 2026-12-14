@@ -94,6 +94,17 @@ const current = getLocale(Astro.url);
     white-space: nowrap;
   }
 
+  /* При завантаженні навбар виїжджає зверху. Після анімації translate зникає: інакше він обмежив би меню на весь екран */
+  :global(.js-anim) .navbar {
+    animation: navbar-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
+  }
+
+  @keyframes navbar-in {
+    from {
+      translate: 0 -100%;
+    }
+  }
+
   .navbar__logo {
     font-family: var(--logo-font);
     font-weight: 400;

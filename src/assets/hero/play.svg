@@ -1,6 +1,6 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Frame 1">
-<rect width="24" height="24" rx="12" fill="#97652C"/>
-<path id="Polygon 1" d="M18 12L9 17.1962V6.80385L18 12Z" fill="#FAF5EC"/>
+<rect width="40" height="40" rx="20" fill="#97652C"/>
+<path id="Polygon 1" d="M28 20L16 26.9282V13.0718L28 20Z" fill="#FAF5EC"/>
 </g>
 </svg>

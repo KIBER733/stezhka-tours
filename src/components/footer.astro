@@ -31,7 +31,9 @@ const navbar = getContent('navbar', Astro.url);
 
     <p class="footer__copyright">{footer.copyright}</p>
     <a class="link footer__legal" href={footer.legal.href}>{footer.legal.label}</a>
-    <p class="footer__credit">{footer.credit}</p>
+    <p class="footer__credit">
+      {footer.credit.text} <a class="link" href={footer.credit.href} target="_blank" rel="noopener noreferrer">{footer.credit.label}</a>
+    </p>
   </footer>
 </TextureBg>
 
