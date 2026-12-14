@@ -158,9 +158,33 @@ body::after {
   opacity: var(--noise-opacity);
 }
 
+/* Mobile: той самий рухомий шум з одного легкого кадру — плитка стрибає, і це майже не навантажує телефон */
+@media (max-width: 767px) {
+  body::after {
+    inset: -240px;
+    background: none;
+  }
+
+  /* Вмикається, коли перший екран уже готовий (animations.ts) */
+  [data-settled] body::after {
+    background: url('/noise.webp');
+    animation: noise 0.48s steps(1) infinite;
+  }
+}
+
+@keyframes noise {
+  0% { transform: translate(0, 0); }
+  17% { transform: translate(-130px, 70px); }
+  33% { transform: translate(90px, -160px); }
+  50% { transform: translate(-60px, -110px); }
+  67% { transform: translate(170px, 120px); }
+  83% { transform: translate(40px, 200px); }
+}
+
 /* Без анімації — статичне зерно замість GIF */
 @media (prefers-reduced-motion: reduce) {
   body::after {
+    animation: none;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }

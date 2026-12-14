@@ -76,7 +76,7 @@ function createPainter(canvas: HTMLCanvasElement, edge: 'top' | 'bottom', seed: 
 }
 
 export function initTextureDissolve() {
-  document.querySelectorAll<HTMLCanvasElement>('[data-dissolve]').forEach((canvas, i) => {
+  const init = (canvas: HTMLCanvasElement, i: number) => {
     const edge = canvas.dataset.dissolve as 'top' | 'bottom';
     const block = canvas.parentElement!;
     const paint = createPainter(canvas, edge, i * 7.3);
@@ -107,5 +107,18 @@ export function initTextureDissolve() {
             { trigger: block, start: 'top bottom', end: 'clamp(top 60%)', scrub: 0.5 }
           : { trigger: block, start: 'bottom 45%', end: 'bottom top', scrub: 0.5 },
     });
-  });
+  };
+
+  // Шейдери готуємо, лише коли полотно вже близько: на старті вони гальмували б телефон
+  const canvases = [...document.querySelectorAll<HTMLCanvasElement>('[data-dissolve]')];
+  const observer = new IntersectionObserver(
+    (entries) =>
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        observer.unobserve(target);
+        init(target as HTMLCanvasElement, canvases.indexOf(target as HTMLCanvasElement));
+      }),
+    { rootMargin: '100% 0px' }
+  );
+  canvases.forEach((canvas) => observer.observe(canvas));
 }

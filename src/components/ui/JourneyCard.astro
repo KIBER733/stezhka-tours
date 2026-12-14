@@ -54,7 +54,7 @@ const details = [
     </div>
 
     <div class="card__photo">
-      <Image data-drift="frame" src={asset(item.image.src)} alt={item.image.alt} widths={[400, 800, 1200]} sizes="(min-width: 768px) 600px, 400px" />
+      <Image data-drift="frame" src={asset(item.image.src)} alt={item.image.alt} widths={[400, 600, 800, 1200]} sizes="(min-width: 768px) 600px, calc(100vw - 88px)" quality={65} />
     </div>
 
     <div class="card__info">
@@ -86,7 +86,7 @@ const details = [
   <div class="card__face card__face--back" inert>
     <div class="card__inner">
       <div class="card__photo">
-        <Image data-drift="frame" src={asset(item.image.src)} alt="" widths={[400, 800, 1200]} sizes="(min-width: 768px) 600px, 400px" />
+        <Image data-drift="frame" src={asset(item.image.src)} alt="" widths={[400, 600, 800, 1200]} sizes="(min-width: 768px) 600px, calc(100vw - 88px)" quality={65} />
       </div>
       <p class="card__title">{item.title}</p>
       <div class="card__back-info">

@@ -1,7 +1,8 @@
 ---
-// Коричнева «паперова» текстура з Figma (Texture, PNG 2x) під кількома секціями.
+// Коричнева «паперова» текстура з Figma (Texture, 2x; для mobile — вдвічі менша) під кількома секціями.
 // Рвані краї — через border-image: краї не розтягуються, як би не змінювалась висота.
-import texture from '../../assets/ui/texture.png';
+import texture from '../../assets/ui/texture.webp';
+import textureMobile from '../../assets/ui/texture-mobile.webp';
 
 interface Props {
   /** Без відступу зверху — текстура прилягає до попереднього блоку (футер) */
@@ -12,7 +13,7 @@ interface Props {
 const { flush = false, flatBottom = false } = Astro.props;
 ---
 
-<div class:list={['texture-bg', { 'texture-bg--flush': flush, 'texture-bg--flat-bottom': flatBottom }]} style={`--texture: url(${texture.src})`}>
+<div class:list={['texture-bg', { 'texture-bg--flush': flush, 'texture-bg--flat-bottom': flatBottom }]} style={`--texture-mobile: url(${textureMobile.src}); --texture-desktop: url(${texture.src})`}>
   <!-- Поява й розчинення плямами: scripts/texture-dissolve.ts -->
   <canvas class="texture-bg__dissolve texture-bg__dissolve--top" data-dissolve="top" aria-hidden="true"></canvas>
   {!flatBottom && <canvas class="texture-bg__dissolve texture-bg__dissolve--bottom" data-dissolve="bottom" aria-hidden="true"></canvas>}
@@ -41,9 +42,9 @@ const { flush = false, flatBottom = false } = Astro.props;
     inset: 0;
     z-index: -1;
     border: 0 solid transparent;
-    /* Зрізи в пікселях PNG (2x): верх, боки, низ — рвані краї; центр — заливка */
-    border-image-source: var(--texture);
-    border-image-slice: 440 180 480 180 fill;
+    /* Зрізи в пікселях зображення: верх, боки, низ — рвані краї; центр — заливка */
+    border-image-source: var(--texture-mobile);
+    border-image-slice: 220 90 240 90 fill;
     border-image-width: 110px 45px 120px 45px;
     /* Вихід за межі блоку, як у макеті */
     border-image-outset: 46px 45px 47px 45px;
@@ -98,6 +99,8 @@ const { flush = false, flatBottom = false } = Astro.props;
     }
 
     .texture-bg::before {
+      border-image-source: var(--texture-desktop);
+      border-image-slice: 440 180 480 180 fill;
       border-image-width: 220px 90px 240px 90px;
       border-image-outset: 92px 90px 93px 90px;
     }

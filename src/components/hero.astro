@@ -36,17 +36,17 @@ const FilmIcon = asset(hero.film.icon) as any;
     class="hero__landscape hero__landscape--desktop"
     data-drift="-0.06"
     data-draw="outline"
+    fetchpriority="low"
     src={asset(hero.images.landscape.src)}
     alt={hero.images.landscape.alt}
-    loading="eager"
   />
   <Image
     class="hero__landscape hero__landscape--mobile"
     data-drift="-0.06"
     data-draw="outline"
+    fetchpriority="low"
     src={asset(hero.images.landscapeMobile.src)}
     alt={hero.images.landscapeMobile.alt}
-    loading="eager"
   />
 </section>
 

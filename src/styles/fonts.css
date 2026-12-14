@@ -1,27 +1,97 @@
+/* Легкі woff2, поділені за абеткою: браузер бере лише потрібні сторінці. Повні файли — у fonts-source/ */
+
 @font-face {
   font-family: 'LevType Hryvnia';
-  src: url('/fonts/LevTypeHryvniaVF-VF.ttf') format('truetype');
+  src: url('/fonts/LevTypeHryvniaVF-VF-latin.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+2010-2026, U+2030-203A, U+20AC, U+20B4, U+2116, U+2122, U+2190-2193, U+2212;
+}
+
+@font-face {
+  font-family: 'LevType Hryvnia';
+  src: url('/fonts/LevTypeHryvniaVF-VF-cyrillic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491;
+}
+
+@font-face {
+  font-family: 'LevType Hryvnia';
+  src: url('/fonts/LevTypeHryvniaVF-VF-ext.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-017F;
 }
 
 @font-face {
   font-family: 'NAMU Pro';
-  src: url('/fonts/NAMU-Pro.otf') format('opentype');
+  src: url('/fonts/NAMU-Pro-latin.woff2') format('woff2');
   font-weight: 900;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+2010-2026, U+2030-203A, U+20AC, U+20B4, U+2116, U+2122, U+2190-2193, U+2212;
+}
+
+@font-face {
+  font-family: 'NAMU Pro';
+  src: url('/fonts/NAMU-Pro-cyrillic.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491;
+}
+
+@font-face {
+  font-family: 'NAMU Pro';
+  src: url('/fonts/NAMU-Pro-ext.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+0100-017F;
 }
 
 @font-face {
   font-family: 'Agnets Type';
-  src: url('/fonts/AgnetsType-Regular.ttf') format('truetype');
+  src: url('/fonts/AgnetsType-Regular-latin.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+2010-2026, U+2030-203A, U+20AC, U+20B4, U+2116, U+2122, U+2190-2193, U+2212;
+}
+
+@font-face {
+  font-family: 'Agnets Type';
+  src: url('/fonts/AgnetsType-Regular-cyrillic.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491;
+}
+
+@font-face {
+  font-family: 'Agnets Type';
+  src: url('/fonts/AgnetsType-Regular-ext.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-017F;
 }
 
 @font-face {
   font-family: 'NAMU 1960';
-  src: url('/fonts/NAMU-1960.otf') format('opentype');
+  src: url('/fonts/NAMU-1960-latin.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+2010-2026, U+2030-203A, U+20AC, U+20B4, U+2116, U+2122, U+2190-2193, U+2212;
+}
+
+@font-face {
+  font-family: 'NAMU 1960';
+  src: url('/fonts/NAMU-1960-cyrillic.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491;
+}
+
+@font-face {
+  font-family: 'NAMU 1960';
+  src: url('/fonts/NAMU-1960-ext.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0100-017F;
 }

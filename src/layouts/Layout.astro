@@ -60,8 +60,11 @@ const [ogLocale, ogLocaleOther] = locale === 'ua' ? ['uk_UA', 'en_US'] : ['en_US
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={site.ogImage.alt} />
     <slot name="head" />
-    <link rel="preload" href={withBase('/fonts/LevTypeHryvniaVF-VF.ttf')} as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href={withBase('/fonts/NAMU-Pro.otf')} as="font" type="font/otf" crossorigin />
+    {
+      ['AgnetsType-Regular', 'LevTypeHryvniaVF-VF', 'NAMU-Pro', 'NAMU-1960'].map((font) => (
+        <link rel="preload" href={withBase(`/fonts/${font}-${locale === 'ua' ? 'cyrillic' : 'latin'}.woff2`)} as="font" type="font/woff2" crossorigin />
+      ))
+    }
     <!-- Ховає анімовані елементи до старту; якщо скрипт анімацій не завантажився — показує їх за 3 с -->
     <script is:inline>
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

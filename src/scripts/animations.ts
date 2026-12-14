@@ -9,6 +9,7 @@ import { initTextureDissolve } from './texture-dissolve';
 
 // Довгі абзаци анімуються по словах: сотні окремих літер з блюром гальмували б скрол
 const MAX_CHARS = 160;
+const MAX_CHARS_MOBILE = 60; // телефону важко малювати блюр на кожній літері
 
 /** Розбиті літери втрачають кернінг — повертаємо його, щоб текст не стрибав на початку й у кінці */
 function splitChars(targets: HTMLElement[]) {
@@ -55,7 +56,7 @@ function title(el: HTMLElement) {
 
 function text(el: HTMLElement) {
   // data-split="words" — по словах незалежно від довжини, як в абзацах
-  const long = el.dataset.split === 'words' || (el.textContent?.length ?? 0) > MAX_CHARS;
+  const long = el.dataset.split === 'words' || (el.textContent?.length ?? 0) > (innerWidth < 768 ? MAX_CHARS_MOBILE : MAX_CHARS);
   const split = long ? SplitText.create(el, { type: 'words' }) : splitChars([el]);
   const units = long ? split.words : split.chars;
   gsap.from(units, {
@@ -195,28 +196,32 @@ export function initAnimations() {
   // Клас ставить скрипт у <head>; без нього (reduced motion) усе просто видно
   if (!root.classList.contains('js-anim')) return;
   root.dataset.animReady = '';
-  initMagnetic();
-  initPhotoParallax();
-  initTrail();
-  initGalleryOrbit();
-  initIllustrations();
-  initDrift();
-  initTextureDissolve();
-
   const observer = new IntersectionObserver(
     (entries) => {
-      entries.forEach(({ isIntersecting, target }) => {
-        if (!isIntersecting) return;
-        observer.unobserve(target);
-        target.classList.add('is-in');
-        play[(target as HTMLElement).dataset.anim ?? '']?.(target as HTMLElement);
-      });
+      const show = (el: HTMLElement) => {
+        observer.unobserve(el);
+        el.classList.add('is-in');
+        play[el.dataset.anim ?? '']?.(el);
+      };
+      const shown = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement);
+      // Напис STEZHKA — одразу, решта текстів — наступним завданням: їхня підготовка його не затримує
+      const first = shown.filter((el) => el.dataset.anim === 'write');
+      first.forEach(show);
+      const rest = shown.filter((el) => !first.includes(el));
+      if (first.length) setTimeout(() => rest.forEach(show));
+      else rest.forEach(show);
     },
     { rootMargin: '0px 0px -10% 0px' }
   );
   // Шрифти мають бути готові: від них залежать ширини літер
   document.fonts.ready.then(() => {
-    ScrollTrigger.refresh();
     document.querySelectorAll('[data-anim]').forEach((el) => observer.observe(el));
+    // Решта — після тексту першого екрана й по черзі, щоб не блокувати телефон одним довгим завданням
+    const tasks = [initDrift, initIllustrations, initMagnetic, initPhotoParallax, initTrail, initGalleryOrbit, initTextureDissolve, () => ScrollTrigger.refresh(), () => (root.dataset.settled = '')];
+    const next = () => {
+      tasks.shift()?.();
+      if (tasks.length) setTimeout(next);
+    };
+    setTimeout(next);
   });
 }

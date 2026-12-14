@@ -67,7 +67,6 @@ function trace(ctx: CanvasRenderingContext2D, { ops, points }: Contour, warp: La
     for (let i = 0; i < points.length; i += 2) [p[i], p[i + 1]] = warp(points[i], points[i + 1]);
   }
   let i = 0;
-  ctx.beginPath();
   for (const op of ops) {
     if (op === 'Z') ctx.closePath();
     else if (op === 'C') {
@@ -143,10 +142,14 @@ const whenVisible = (img: HTMLImageElement, options: IntersectionObserverInit) =
     observer.observe(img);
   });
 
+/** Віддає хід браузеру, щоб важка підготовка не злипалася в одне довге завдання */
+const pause = () => new Promise((resolve) => setTimeout(resolve));
+
 /** Контури готуємо заздалегідь, малюємо — коли ілюстрація вже на екрані */
 async function prepare(img: HTMLImageElement) {
   await whenVisible(img, { rootMargin: '100% 0px' });
   const art = await loadArt(img.src);
+  await pause();
   const contours = art.paths.map(parse);
   await whenVisible(img, { threshold: 0.2 });
   return { art, contours };
@@ -161,6 +164,7 @@ function paintLayer(ctx: CanvasRenderingContext2D, stage: Stage, art: Art, conto
   ctx.globalAlpha = alpha;
   ctx.fillStyle = art.color;
   contours.forEach((contour) => {
+    ctx.beginPath();
     trace(ctx, contour, warp);
     ctx.fill(art.rule);
   });
@@ -238,12 +242,18 @@ function drawOutline(stage: Stage, art: Art, contours: Contour[], layer: Layer, 
     clipTo(target, layer);
     target.strokeStyle = art.color;
     target.lineWidth = (1.2 * Math.min(devicePixelRatio, 1.5)) / stage.scale;
+    // Завершені лінії обводимо одним шляхом — це в рази швидше, ніж кожну окремо
+    target.beginPath();
+    indexes.forEach(([i, t]) => t >= 1 && trace(target, lines[i], layer.warp));
+    target.stroke();
     indexes.forEach(([i, t]) => {
+      if (t >= 1) return;
       const line = lines[i];
       // Довгий контур ведуть кілька пер одразу
       const count = gsap.utils.clamp(1, 14, Math.round(line.length / (art.width * 0.5)));
       const part = (line.length * 1.02) / count;
-      target.setLineDash(t < 1 ? [part * t, part * (1 - t)] : []);
+      target.setLineDash([part * t, part * (1 - t)]);
+      target.beginPath();
       trace(target, line, layer.warp);
       target.stroke();
     });

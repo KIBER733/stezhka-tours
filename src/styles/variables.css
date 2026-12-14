@@ -17,7 +17,7 @@
 
   /* Flakes: паперові волокна на тлі (безшовна плитка) */
   --flakes-size: 500px;
-  --flakes: url('/flakes.webp') 0 0 / var(--flakes-size) var(--flakes-size);
+  --flakes: url('/flakes-mobile.webp') 0 0 / var(--flakes-size) var(--flakes-size);
 
   --shadow-brand:
     1px 1px 0 var(--color-brand),
@@ -166,6 +166,7 @@
 /* Tablet (768–1279): мобільна розкладка, але текст — desktop-розмірів, H2 росте з шириною екрана */
 @media (min-width: 768px) {
   :root {
+    --flakes: url('/flakes.webp') 0 0 / var(--flakes-size) var(--flakes-size);
     --h2-size: calc(40px + 60 * (100vw - 390px) / 1530);
     --not-found-size: calc(100px + 260 * (100vw - 390px) / 1530);
     --h3-size: 56px;
