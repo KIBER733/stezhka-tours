@@ -6,6 +6,8 @@ import { asset } from '../utils/asset';
 import { getContent } from '../utils/i18n';
 
 const hero = getContent('hero', Astro.url);
+// Вбудований SVG: іконка не зламається, якщо браузер показує збережену стару сторінку
+const FilmIcon = asset(hero.film.icon) as any;
 ---
 
 <section class="hero">
@@ -24,7 +26,7 @@ const hero = getContent('hero', Astro.url);
   <div class="hero__aside">
     <p class="hero__description" data-anim="text">{hero.description}</p>
     <a class="hero__film" href={hero.film.href} target="_blank" rel="noopener noreferrer">
-      <Image src={asset(hero.film.icon)} alt="" />
+      <FilmIcon aria-hidden="true" />
       <span class="link">{hero.film.label}</span>
     </a>
     <PrimaryButton href={hero.button.href} label={hero.button.label} />
@@ -113,24 +115,24 @@ const hero = getContent('hero', Astro.url);
     white-space: nowrap;
   }
 
-  .hero__film img {
+  .hero__film :global(svg) {
     width: var(--icon-size-m);
     height: var(--icon-size-m);
     transition: scale 0.3s ease;
   }
 
   @media (hover: hover) {
-    .hero__film:hover img {
+    .hero__film:hover :global(svg) {
       scale: 1.15;
     }
   }
 
-  .hero__film:focus-visible img {
+  .hero__film:focus-visible :global(svg) {
     scale: 1.15;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero__film img {
+    .hero__film :global(svg) {
       transition: none;
     }
   }
